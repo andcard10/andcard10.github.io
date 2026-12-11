@@ -134,13 +134,13 @@
     {
       id: 'pricing',
       file: 'kb/pricing.md',
-      keys: ['price', 'pricing', 'cost', 'how much', 'how much does it cost', 'fees', 'budget', 'rates',
+      keys: ['guarantee', 'garantia', 'price', 'pricing', 'cost', 'how much', 'how much does it cost', 'fees', 'budget', 'rates',
              'expensive', 'free', 'is it free', 'retainer', 'workshop cost',
              'how much is the workshop', 'is the workshop free', 'precio', 'precios', 'coste',
              'cuanto cuesta', 'cuanto vale', 'tarifas', 'presupuesto', 'gratis', 'es gratis', 'caro',
              'precio del taller', 'cuanto cuesta el taller', 'el taller es gratis'],
-      en: 'Two things are published, and I will stick to them.\n\nThe workshop is normally $500. Right now it is free for a small founding group of companies, no cost and no obligation. If you later start a project, that fee credits 100% toward it. The free seats are limited and intentional.\n\nThe pricing model is fixed scopes in USD, no retainer theater. Project prices themselves are not published, so I am not going to quote you one. Those get scoped on the 30-minute call.',
-      es: 'Hay dos cosas publicadas, y me voy a ceñir a ellas.\n\nEl workshop cuesta normalmente $500. Ahora mismo es gratis para un grupo fundador pequeño de empresas, sin coste y sin compromiso. Si luego arrancas un proyecto, esa cuota se acredita al 100%. Las plazas gratuitas son limitadas a propósito.\n\nEl modelo es alcance cerrado en USD, sin teatro de retainer. Los precios de proyecto no están publicados, así que no te voy a inventar uno. Eso se dimensiona en la llamada de 30 minutos.',
+      en: 'Two things are published, and I will stick to them.\n\nZero Missed Leads, the WhatsApp and website agent: $997 setup, paid before the build starts. Then $297 a month, and the monthly only starts after the agent books your 3rd real appointment. That is the founding price for the first 3 clients, kept for 12 months. Cancel the monthly any time, no contract. If it hasn\'t booked 3 real appointments in 30 days, the work continues for free until it does, as long as you answer its escalations within 24 hours and at least 30 people write to you that month.\n\nThe workshop is normally $500. Right now it is free for a small founding group of companies, no cost and no obligation. If you later start a project, that fee credits 100% toward it.\n\nAnything beyond that gets scoped on the 30-minute call.',
+      es: 'Hay dos cosas publicadas, y me voy a ceñir a ellas.\n\nZero Missed Leads, el agente de WhatsApp y web: $997 de setup, que se paga antes de empezar a construirlo. Después $297 al mes, y la mensualidad solo empieza cuando el agente agenda tu 3.ª cita real. Es el precio fundador para los 3 primeros clientes, y se mantiene 12 meses. Cancelas la mensualidad cuando quieras, sin contrato. Si en 30 días no ha agendado 3 citas reales, se sigue trabajando gratis hasta que lo consiga, siempre que respondas a sus escalados en menos de 24 horas y que al menos 30 personas te escriban ese mes.\n\nEl workshop cuesta normalmente $500. Ahora mismo es gratis para un grupo fundador pequeño de empresas, sin coste y sin compromiso. Si luego arrancas un proyecto, esa cuota se acredita al 100%.\n\nCualquier otra cosa se dimensiona en la llamada de 30 minutos.',
       chips: [
         { book: true },
         { to: 'workshop', en: 'What is in the workshop?', es: '¿Qué incluye el taller?' }
@@ -151,8 +151,8 @@
       file: 'kb/proof.md',
       keys: ['results', 'proof', 'roi', 'numbers', 'case study', 'case studies', 'testimonials',
              'does it work', 'does it really work', 'does this really work', 'prove it',
-             'can you prove it', 'evidence', 'clients', 'guarantee', 'resultados', 'pruebas', 'numeros',
-             'casos', 'testimonios', 'funciona', 'clientes', 'garantia'],
+             'can you prove it', 'evidence', 'clients', 'resultados', 'pruebas', 'numeros',
+             'casos', 'testimonios', 'funciona', 'clientes'],
       en: 'The figures published on the site are client averages over 12 months, not a guarantee: pipeline +214%, cost per lead −38%, qualified meetings ×3.1, ad waste −52%, first follow-up under 60 seconds, show-up rate 87%.\n\nThree clients are quoted by name and role: Marcus C., owner of a design-build firm. Sarah O., VP Sales at an equipment distributor. David R., managing partner at a developer.\n\nI am flagging these as averages on purpose. Anyone quoting them to you as your outcome is guessing.',
       es: 'Las cifras publicadas en la web son medias de cliente a 12 meses, no una garantía: pipeline +214%, coste por lead −38%, reuniones cualificadas ×3,1, desperdicio en ads −52%, primer follow-up en menos de 60 segundos, tasa de asistencia 87%.\n\nHay tres clientes citados con nombre y cargo: Marcus C., dueño de una constructora design-build. Sarah O., VP de ventas en un distribuidor de maquinaria. David R., socio director en una promotora.\n\nLos marco como medias a propósito. Quien te los venda como tu resultado está adivinando.',
       chips: [
