@@ -123,7 +123,7 @@ nav a { padding-block: 12px }
 .steps p { max-width: 34ch }
 
 /* Visitor-operated receptionist */
-#interrupt { border-bottom: 1px solid; font-size: 14px; margin-block: 9px; color: var(--deep-red) }
+#desk[data-audio=idle] .audio-bars { display: none }
 #desk[data-audio] .replies:not(:has(a)) { display: none }
 #desk[data-audio] #compose { margin-top: 12px }
 @media (max-width: 1240px) {
@@ -211,7 +211,7 @@ nav a { padding-block: 12px }
 #draft { min-width: 0; flex: 1; border: 0; background: none; padding: 5px 12px; outline: 0; font-size: 16px }
 #speak-send { border-radius: 50%; color: white; background: var(--red); width: 38px; height: 38px; display: grid; place-items: center }
 #speak-send:hover, #hangup:hover { background: var(--deep-red) }
-#call-note, #listening { font-size: 14px; color: var(--text); line-height: 1.4; padding-block: 6px; overflow-wrap: anywhere }
+#call-note { font-size: 14px; color: var(--text); line-height: 1.4; padding-block: 6px; overflow-wrap: anywhere }
 #call-note { border-left: 2px solid var(--red); padding-left: 12px; margin-block: 12px }
 #call-bar { background: var(--ink); color: white; padding: 10px 12px; border-radius: 13px; display: flex; align-items: center; gap: 9px; flex-wrap: wrap; font-size: 14px }
 #call-state { flex: 1; white-space: nowrap }

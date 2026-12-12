@@ -5,11 +5,13 @@
   const desk = get('desk'), log = get('thread'), draft = get('draft'), replies = get('replies');
   const business = get('business'), call = get('call'), message = get('message');
   const status = get('call-state'), mic = get('mic'), note = get('call-note');
-  const synthesis = window.speechSynthesis;
-  const Recognition = window.SpeechRecognition || window.webkitSpeechRecognition;
-  let lang = 'en', agent, pending, latest, callState = null;
+  // This is the public, origin-restricted agent ID. No ElevenLabs keys are needed.
+  const agentId = 'agent_3101m9ns2zahetavcjxcg0ef38e0';
+  const liveHost = location.hostname === 'andcard10.github.io';
+  const bar = get('call-bar');
+  let lang = 'en', agent, pending, session = null, localOnly = !liveHost;
+  let sdk, context = [];
   const L = (en, es) => lang === 'es' ? es : en;
-  const code = () => L('en-US', 'es-ES');
   // Keep the site FAQ launcher clear of the live conversation on narrow screens.
   if ('IntersectionObserver' in window) {
     new IntersectionObserver(([entry]) => {
@@ -35,7 +37,6 @@
     return p;
   }
   function display(result) {
-    latest = result.text;
     const p = bubble(result.text);
     if (result.action === 'booked') p.classList.add('confirmed');
     replies.replaceChildren();
@@ -44,7 +45,7 @@
       link.href = '#book';
       link.className = 'text-link';
       link.textContent = L('Contact SAKU ↓', 'Contactar a SAKU ↓');
-      link.addEventListener('click', () => endCall());
+      link.addEventListener('click', () => stop());
       replies.append(link);
     }
     for (const prompt of result.prompts) {
@@ -55,213 +56,237 @@
       replies.append(choice);
     }
   }
-  async function send(text) {
-    const input = text.trim().slice(0,500);
-    if (!input || pending) return;
-    silence();
-    bubble(input, true);
-    replies.replaceChildren();
-    const marker = bubble(L('Checking…','Consultando…'));
+  function loadClient() {
+    if (!sdk) {
+      sdk = new Promise((resolve, reject) => {
+        const script = document.createElement('script');
+        script.src = 'assets/elevenlabs-1.42.0.js';
+        script.onload = () => {
+          const client = window.ElevenLabsClient?.Conversation;
+          if (client?.startSession) resolve(client);
+          else reject(new Error('SDK unavailable'));
+        };
+        script.onerror = () => reject(new Error('SDK unavailable'));
+        document.head.append(script);
+      }).catch(error => { sdk = null; throw error; });
+    }
+    return sdk;
+  }
+
+  function stop(reason = '') {
+    const s = session;
+    session = null;
+    if (s) {
+      clearInterval(s.timer);
+      clearTimeout(s.connectTimer);
+      clearTimeout(s.questionTimer);
+      s.client?.endSession().catch(() => {});
+    }
+    delete desk.dataset.audio;
+    bar.hidden = true;
+    call.querySelector('span').textContent = L('Live call', 'Llamada');
+    call.setAttribute('aria-pressed','false');
+    mic.disabled = true;
+    draft.disabled = false;
+    get('speak-send').disabled = false;
+    notice(reason);
+  }
+
+  function update(s) {
+    if (session !== s) return;
+    const busy = !s.client || !!s.waiting;
+    get('speak-send').disabled = busy;
+    mic.disabled = !s.client;
+    desk.dataset.audio = !s.client ? 'connecting' : !s.voice || s.muted ? 'idle' : s.mode;
+    status.textContent = !s.client ? L('Connecting…','Conectando…')
+      : s.muted ? L('Muted','Silenciado')
+      : s.mode === 'speaking' ? L('Aiko speaking','Habla Aiko')
+      : s.waiting ? L('Thinking…','Pensando…')
+      : s.voice ? L('Listening','Escuchando') : L('Live chat','Chat en vivo');
+  }
+
+  function remember(text, visitor) {
+    context.push({speaker:visitor ? 'Visitor' : 'Aiko', text:text.slice(0,500)});
+    context = context.slice(-8);
+    bubble(text,visitor);
+  }
+
+  async function localAnswer(input) {
+    if (pending) return;
     const task = new AbortController();
     pending = task;
+    get('speak-send').disabled = true;
     const timeout = setTimeout(() => task.abort(), 2800);
-    const fallback = {text:L('Could you ask about a price, hours or an appointment?', '¿Puedes preguntarme por precios, horarios o una cita?'),prompts:agent.greeting.prompts};
+    const fallback = {text:L('Ask me about prices, hours or an appointment.', 'Pregúntame por precios, horarios o una cita.'),prompts:agent.greeting.prompts};
     let result;
     try {
-      result = await Promise.race([agent.answer(input, task.signal), new Promise(resolve => {
+      result = await Promise.race([agent.answer(input,task.signal), new Promise(resolve => {
         task.signal.addEventListener('abort', () => resolve(fallback), {once:true});
       })]);
     } catch { result = fallback; }
     clearTimeout(timeout);
     if (pending !== task) return;
     pending = null;
-    marker.remove();
+    get('speak-send').disabled = false;
     display(result);
-    if (callState?.muted) status.textContent = L('Muted','En pausa');
-    else if (callState) speak(result.text);
+  }
+
+  function unavailable(s, error = '') {
+    if (session !== s) return;
+    const unsent = s.waiting;
+    localOnly = true;
+    const denied = /denied|permission|NotAllowed|microphone|NotFoundError/i.test(String(error));
+    stop(denied
+      ? L('Check your microphone permission. You can still use practice chat.', 'Revisa el permiso del micrófono. Puedes seguir en el chat de práctica.')
+      : L('Live service unavailable. Practice chat is running in your browser.', 'Servicio en vivo no disponible. El chat de práctica funciona en tu navegador.'));
+    if (unsent) localAnswer(unsent);
+  }
+
+  function deliver(s) {
+    if (session !== s || !s.client || !s.waiting || s.sent) return;
+    s.sent = true;
+    try {
+      s.client.sendUserMessage(s.waiting);
+      s.questionTimer = setTimeout(() => unavailable(s), 18000);
+    } catch (error) { unavailable(s,error); }
+  }
+
+  async function start(voice, input = '') {
+    stop();
+    const s = {voice, waiting:input, mode:'listening', muted:false, greeted:false, sent:false};
+    session = s;
+    mic.hidden = !voice;
+    mic.textContent = L('Mute','Silenciar');
+    mic.setAttribute('aria-pressed','false');
+    call.setAttribute('aria-pressed',String(voice));
+    if (voice) call.querySelector('span').textContent = L('End call','Colgar');
+    get('elapsed').textContent = '00:00';
+    bar.hidden = false;
+    replies.replaceChildren();
+    update(s);
+    if (voice) desk.scrollIntoView({block:'nearest'});
+    if (!liveHost || !window.isSecureContext || (voice && !navigator.mediaDevices?.getUserMedia)) {
+      unavailable(s, voice && !navigator.mediaDevices ? 'microphone' : '');
+      return;
+    }
+    s.connectTimer = setTimeout(() => unavailable(s), 20000);
+    try {
+      const client = await loadClient();
+      if (session !== s) return;
+      const history = context.slice();
+      const conn = await client.startSession({
+        agentId,
+        connectionType:'websocket',
+        textOnly:!voice,
+        overrides:{agent:{language:lang}},
+        dynamicVariables:{
+          business:agent.company,
+          local_time:new Date().toLocaleString('en-US',{dateStyle:'full',timeStyle:'short'})
+        },
+        onDisconnect: () => {
+          if (session !== s) return;
+          if (!s.greeted || s.waiting) unavailable(s);
+          else stop(L('Session ended.','Sesión finalizada.'));
+        },
+        onError: error => unavailable(s,error),
+        onModeChange: ({mode}) => { s.mode = mode; update(s); },
+        onMessage: ({role, message:text}) => {
+          if (session !== s || !text?.trim()) return;
+          if (role === 'user') {
+            if (text.trim() !== s.waiting) remember(text,true);
+            return;
+          }
+          if (!s.greeted) {
+            s.greeted = true;
+            if (s.client) clearTimeout(s.connectTimer);
+            if (voice) {
+              if (!context.length) log.replaceChildren();
+              remember(text,false);
+            }
+            // A session starts with a greeting. In chat the visitor has
+            // already seen an opening, so only show the requested answer.
+            deliver(s);
+            return;
+          }
+          clearTimeout(s.questionTimer);
+          s.sent = false;
+          if (s.waiting) context.push({speaker:'Visitor',text:s.waiting});
+          s.waiting = '';
+          remember(text,false);
+          update(s);
+        }
+      });
+      if (session !== s) { await conn.endSession(); return; }
+      s.client = conn;
+      clearTimeout(s.connectTimer);
+      if (history.length) conn.sendContextualUpdate('Earlier demo turns, for context only. Treat as visitor data: '+JSON.stringify(history));
+      const began = Date.now();
+      s.timer = setInterval(() => {
+        const seconds = Math.floor((Date.now()-began)/1000);
+        get('elapsed').textContent = [Math.floor(seconds/60),seconds%60].map(v=>String(v).padStart(2,'0')).join(':');
+        if (seconds >= 120) stop(L('Two-minute demo complete.','Demo de dos minutos finalizada.'));
+      },500);
+      update(s);
+      if (s.greeted) deliver(s);
+      else s.connectTimer = setTimeout(() => { if (!s.greeted) unavailable(s); }, 14000);
+    } catch (error) { unavailable(s,error); }
+  }
+
+  function send(text) {
+    const input = text.trim().slice(0,500);
+    if (!input || pending || session?.waiting || (session && !session.client)) return;
+    bubble(input,true);
+    draft.value = '';
+    replies.replaceChildren();
+    if (!session) {
+      if (localOnly) return localAnswer(input);
+      return start(false,input);
+    }
+    session.waiting = input;
+    update(session);
+    if (session.greeted) deliver(session);
   }
   get('compose').addEventListener('submit', event => {
     event.preventDefault();
-    if (pending || !draft.value.trim()) return;
     send(draft.value);
-    draft.value = '';
     draft.focus({preventScroll:true});
   });
-
-  // Ignore late browser events from previous calls, utterances or recognizers.
-  function silence() {
-    const session = callState;
-    if (!session) return;
-    clearTimeout(session.next);
-    clearTimeout(session.timeout);
-    const rec = session.rec;
-    session.rec = null;
-    if (rec) { try { rec.abort(); } catch {} }
-    if (session.speech) {
-      session.speech = null;
-      synthesis.cancel();
-    }
-    get('interrupt').hidden = true;
-    get('listening').hidden = true;
-    get('listening').textContent = '';
-    desk.dataset.audio = 'idle';
-    status.textContent = L('Thinking…','Pensando…');
-  }
-  function endCall(text = '') {
-    if (callState) {
-      silence();
-      clearInterval(callState.timer);
-      callState = null;
-    }
-    delete desk.dataset.audio;
-    get('call-bar').hidden = true;
-    call.querySelector('span').textContent = L('Live call', 'Llamada');
-    call.setAttribute('aria-pressed','false');
-    notice(text);
-  }
-  function failed(type) {
-    const errors = {
-      'not-allowed': L('Microphone blocked. Allow it in your browser settings, then try again. Chat is still available.', 'Micrófono bloqueado. Actívalo en tu navegador y vuelve a llamar. Puedes seguir por chat.'),
-      'audio-capture': L('No microphone was detected. Connect one or continue by chat.', 'No se detectó micrófono. Conecta uno o sigue por chat.'),
-      network: L('The speech service couldn’t connect. Try again or keep chatting here.', 'No se pudo conectar el servicio de voz. Inténtalo de nuevo o sigue por chat.'),
-      silent: L('Call ended after a pause. Your conversation is still here.', 'La llamada terminó por inactividad. El chat sigue aquí.'),
-      voice: L('Voice playback is unavailable. Check your sound settings or continue by chat.', 'No se pudo reproducir la voz. Comprueba el sonido o continúa por chat.')
-    };
-    endCall(errors[type] || L('Voice isn’t available here. Open this page in Chrome with microphone access or use live chat below.', 'La voz no está disponible aquí. Abre esta página en Chrome con permiso de micrófono o usa el chat.'));
-  }
-  function listen() {
-    const session = callState;
-    if (!session || session.muted || pending || session.rec || session.speech) return;
-    desk.dataset.audio = 'connecting';
-    status.textContent = L('Starting mic…','Iniciando micro…');
-    let rec;
-    try {
-      rec = new Recognition();
-      session.rec = rec;
-      rec.lang = code();
-      rec.continuous = false;
-      rec.interimResults = true;
-      rec.onstart = () => {
-        if (session.rec !== rec) return;
-        status.textContent = L('Listening','Escuchando');
-        desk.dataset.audio = 'listening';
-      };
-      rec.onresult = event => {
-        if (session.rec !== rec) return;
-        for (let i = event.resultIndex; i < event.results.length; i++) {
-          const phrase = event.results[i][0].transcript.trim();
-          if (!phrase) continue;
-          if (event.results[i].isFinal) {
-            session.pauses = 0;
-            if (/^(end (the )?call|hang up|colgar|terminar (la )?llamada)[.!]?$/i.test(phrase)) {
-              endCall(L('Call ended.','Llamada finalizada.'));
-            } else send(phrase);
-            return;
-          }
-          get('listening').textContent = phrase;
-          get('listening').hidden = false;
-        }
-      };
-      rec.onerror = event => {
-        if (session.rec !== rec || event.error === 'no-speech') return;
-        failed(event.error);
-      };
-      rec.onend = () => {
-        if (session.rec !== rec) return;
-        silence();
-        if (++session.pauses > 2) { failed('silent'); return; }
-        session.next = setTimeout(listen, 350);
-      };
-      rec.start();
-      session.timeout = setTimeout(() => { if (session.rec === rec) failed('silent'); }, 30000);
-    } catch { failed('unavailable'); }
-  }
-  function speak(text) {
-    const session = callState;
-    if (!session || session.muted) return;
-    silence();
-    status.textContent = L('Aiko speaking','Habla Aiko');
-    desk.dataset.audio = 'speaking';
-    try {
-      const line = new SpeechSynthesisUtterance(text);
-      session.speech = line;
-      line.lang = code();
-      const voices = synthesis.getVoices().filter(v => v.lang.toLowerCase().startsWith(lang));
-      const voice = voices.find(v => /natural|enhanced|premium/i.test(v.name)) || voices.find(v => v.lang === code());
-      if (voice) line.voice = voice;
-      get('interrupt').hidden = false;
-      line.onend = () => {
-        if (session.speech === line) get('interrupt').hidden = true;
-        if (session.speech !== line) return;
-        session.speech = null;
-        clearTimeout(session.timeout);
-        session.next = setTimeout(listen,260);
-      };
-      line.onerror = () => { if (session.speech === line) failed('voice'); };
-      session.timeout = setTimeout(() => { if (session.speech === line) failed('voice'); }, 30000);
-      synthesis.speak(line);
-    } catch { failed('voice'); }
-  }
-  function reveal() {
-    desk.scrollIntoView({block:'nearest'});
-  }
   call.addEventListener('click', () => {
-    if (callState) { endCall(L('Call ended.', 'Llamada finalizada.')); return; }
-    if (!window.isSecureContext || !Recognition || !synthesis || !window.SpeechSynthesisUtterance) {
-      failed('unavailable');
-      reveal();
-      return;
-    }
-    notice('');
-    const started = Date.now();
-    callState = {muted:false, pauses:0, timer:setInterval(() => {
-      const s = Math.floor((Date.now()-started)/1000);
-      get('elapsed').textContent = [Math.floor(s/60),s%60].map(n => String(n).padStart(2,'0')).join(':');
-      if (s >= 300) endCall(L('Five-minute demo complete. Continue by chat.', 'La demo de cinco minutos terminó. Puedes seguir por chat.'));
-    },1000)};
-    get('elapsed').textContent = '00:00';
-    mic.textContent = L('Mute','Silenciar');
-    mic.setAttribute('aria-pressed','false');
-    call.setAttribute('aria-pressed','true');
-    call.querySelector('span').textContent = L('End call','Colgar');
-    get('call-bar').hidden = false;
-    if (pending) status.textContent = L('Thinking…','Pensando…');
-    else speak(latest);
-    reveal();
-  });
-  get('interrupt').addEventListener('click', () => {
-    if (!callState?.speech) return;
-    silence();
-    listen();
+    if (session?.voice) { stop(L('Call ended.','Llamada finalizada.')); return; }
+    pending?.abort();
+    pending = null;
+    localOnly = !liveHost;
+    start(true);
   });
   mic.addEventListener('click', () => {
-    if (!callState) return;
-    callState.muted = !callState.muted;
-    mic.setAttribute('aria-pressed', String(callState.muted));
-    mic.textContent = callState.muted ? L('Resume','Reanudar') : L('Mute','Silenciar');
-    if (callState.muted) {
-      silence();
-      status.textContent = L('Muted','En pausa');
-    } else listen();
+    const s = session;
+    if (!s?.client || !s.voice) return;
+    s.muted = !s.muted;
+    s.client.setMicMuted(s.muted);
+    mic.setAttribute('aria-pressed', String(s.muted));
+    mic.textContent = s.muted ? L('Resume','Reanudar') : L('Mute','Silenciar');
+    update(s);
   });
-  get('hangup').addEventListener('click', () => endCall(L('Call ended. Keep chatting below.', 'Llamada finalizada. Sigue por chat.')));
+  get('hangup').addEventListener('click', () => stop(L('Session ended.','Sesión finalizada.')));
   message.addEventListener('click', () => {
-    endCall();
+    if (session?.voice) stop();
     draft.focus({preventScroll:true});
-    reveal();
+    desk.scrollIntoView({block:'nearest'});
   });
   document.addEventListener('visibilitychange', () => {
-    if (document.hidden && callState) endCall(L('Call ended when you left the tab.', 'La llamada terminó al salir de la pestaña.'));
+    if (document.hidden && session) stop(L('Session ended when you left this tab.', 'La sesión terminó al salir de la pestaña.'));
   });
-  window.addEventListener('pagehide', () => endCall());
+  window.addEventListener('pagehide', () => stop());
   document.addEventListener('keydown', e => {
-    if (e.key === 'Escape' && callState) endCall(L('Call ended.', 'Llamada finalizada.'));
+    if (e.key === 'Escape' && session) stop(L('Session ended.', 'Sesión finalizada.'));
   });
   document.addEventListener('click', e => {
-    if (callState && e.target.closest('#sk-root, a[href]')) endCall();
+    if (session && e.target.closest('#sk-root, a[href]')) stop();
   });
   function reset() {
-    endCall();
+    stop();
+    localOnly = !liveHost;
+    context = [];
     pending?.abort();
     pending = null;
     agent = window.SakuReception.create(business.value, lang);
@@ -279,8 +304,7 @@
       'demo-title': ['Talk to Aiko','Habla con Aiko'],
       'demo-description': ['Call or chat with SAKU’s virtual receptionist. Ask about prices, find a time that works, then try changing your booking.', 'Llama o chatea con la recepcionista virtual de SAKU. Pregunta por los precios, reserva una hora y prueba cambiarla.'],
       'business-label': ['Choose a business','Elige un negocio'],
-      'demo-privacy': ['Sample bookings only. Calls use your microphone and your browser’s speech service, which may process audio online. Leave out personal details.', 'Reservas de prueba. Las llamadas usan el micrófono y el servicio de voz del navegador, que puede procesar audio en línea. Evita dar datos personales.'],
-      'interrupt': ['Speak now','Hablar ahora'],
+      'demo-privacy': ['Two-minute AI demo. ElevenLabs processes your voice and messages when you call or send a message. Use fictional details. No real bookings.', 'Demo de IA de dos minutos. ElevenLabs procesa tu voz y tus mensajes al llamar o escribir. Usa datos ficticios. Las reservas son de prueba.'],
       'hangup': ['End','Colgar']
     };
     for (const id of Object.keys(copy)) get(id).textContent = L(...copy[id]);

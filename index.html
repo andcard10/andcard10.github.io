@@ -15,7 +15,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="assets/saku.svg" type="image/svg+xml">
   <link rel="preload" href="assets/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles/saku.css">
+  <link rel="stylesheet" href="styles/saku.css?v=eleven1">
   <noscript><style>
     .demo-options, .sample, .menu-toggle, .watch[href="#industries"], .estimate { display: none }
     .nav-wrap { flex-wrap: wrap; padding-block: 12px }
@@ -24,7 +24,7 @@
   </style></noscript>
   <script src="saku.js" defer></script>
   <script src="reception.js" defer></script>
-  <script src="demo.js" defer></script>
+  <script src="demo.js?v=eleven1" defer></script>
   <script src="concierge.js" defer></script>
 </head>
 <body class="landing">
@@ -100,7 +100,7 @@
               <span>Live chat</span>
             </button>
           </div>
-          <p class="hint" id="demo-privacy">Sample bookings only. Calls use your microphone and your browser’s speech service, which may process audio online. Leave out personal details.</p>
+          <p class="hint" id="demo-privacy">Two-minute AI demo. ElevenLabs processes your voice and messages when you call or send a message. Use fictional details. No real bookings.</p>
         </div>
         <noscript><p>Turn on JavaScript to try voice or chat, or <a class="text-link" href="#book">request a demo</a>.</p></noscript>
       </div>
@@ -123,8 +123,6 @@
             <button type="button" id="mic">Mute</button>
             <button type="button" id="hangup">End</button>
           </div>
-          <button type="button" id="interrupt" hidden>Speak now</button>
-          <div id="listening" hidden></div>
           <div id="call-note" role="status" hidden></div>
           <div class="replies" id="replies"></div>
           <form id="compose">
