@@ -196,6 +196,9 @@
             if (text.trim() !== s.waiting) remember(text,true);
             return;
           }
+          // Keep ElevenLabs expression cues in the audio only.
+          text = window.ElevenLabsClient.stripAudioTags(text);
+          if (!text) return;
           if (!s.greeted) {
             s.greeted = true;
             if (s.client) clearTimeout(s.connectTimer);
