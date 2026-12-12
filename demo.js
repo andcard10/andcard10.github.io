@@ -9,6 +9,8 @@
   const agentId = 'agent_3101m9ns2zahetavcjxcg0ef38e0';
   const liveHost = location.hostname === 'andcard10.github.io';
   const bar = get('call-bar');
+  const micSource = get('mic-source');
+  const micCheck = get('mic-check');
   const retryMic = get('retry-mic');
   const levels = bar.querySelector('.audio-bars');
   let lang = 'en', agent, pending, session = null, localOnly = !liveHost;
@@ -62,7 +64,7 @@
     if (!sdk) {
       sdk = new Promise((resolve, reject) => {
         const script = document.createElement('script');
-        script.src = 'assets/elevenlabs-1.42.0.js';
+        script.src = 'assets/elevenlabs-1.42.0.js?v=mic5';
         script.onload = () => {
           const client = window.ElevenLabsClient?.Conversation;
           if (client?.startSession) resolve(client);
@@ -79,6 +81,9 @@
     const s = session;
     session = null;
     if (s) {
+      clearTimeout(s.retryTimer);
+      s.acceptSignal?.(false);
+      s.input?.close();
       clearInterval(s.timer);
       clearInterval(s.meter);
       clearTimeout(s.connectTimer);
@@ -86,6 +91,10 @@
       s.client?.endSession().catch(() => {});
     }
     delete desk.dataset.audio;
+    delete desk.dataset.checking;
+    micCheck.hidden = true;
+    micSource.hidden = true;
+    micSource.replaceChildren();
     bar.hidden = true;
     retryMic.hidden = true;
     levels.style.removeProperty('--signal');
@@ -102,9 +111,23 @@
     const busy = !s.client || !!s.waiting;
     get('speak-send').disabled = busy;
     mic.disabled = !s.client || !!s.reconnecting;
-    retryMic.hidden = !s.voice || !s.client || s.muted || s.mode === 'speaking';
+    const checking = !!s.checking;
+    desk.toggleAttribute('data-checking', checking);
+    micCheck.hidden = !checking;
+    mic.hidden = !s.voice || checking;
+    retryMic.hidden = !s.voice || (checking ? !s.ready : !s.client) || s.muted || s.mode === 'speaking';
+    micSource.hidden = retryMic.hidden || !s.input || micSource.length <= 1;
+    micSource.disabled = !!s.reconnecting;
     retryMic.disabled = !!s.reconnecting;
     desk.dataset.audio = !s.client ? 'connecting' : !s.voice || s.muted ? 'idle' : s.mode;
+    if (checking) {
+      desk.dataset.audio = 'listening';
+      status.textContent = L('Mic check','Prueba de micro');
+      get('mic-prompt').textContent = !s.ready ? L('Opening microphone…','Abriendo micrófono…')
+        : s.reconnecting ? L('Trying again…','Reconectando…')
+        : L('Say “hello” to connect', 'Di «hola» para conectar');
+      return;
+    }
     status.textContent = !s.client ? L('Connecting…','Conectando…')
       : s.reconnecting ? L('Reconnecting mic…','Reconectando micro…')
       : s.muted ? L('Muted','Silenciado')
@@ -113,29 +136,93 @@
       : s.voice ? L('Listening','Escuchando') : L('Live chat','Chat en vivo');
   }
 
-  async function reconnectMic(s) {
-    if (!s?.voice || !s.client || s.reconnecting || s.muted) return;
+  function micFailed(s, error) {
+    if (session !== s) return;
+    const denied = /NotAllowed|SecurityError|permission denied/i.test(String(error));
+    stop(denied
+      ? L('Allow microphone access for this site in Chrome and for Chrome in Android settings, then tap Live call again.',
+          'Permite el micrófono para esta web en Chrome y para Chrome en los ajustes de Android. Luego toca Llamada.')
+      : L('No microphone signal. Check Android’s microphone switch, close other calling apps and try without Bluetooth. You can also use live chat.',
+          'Sin señal del micrófono. Activa el acceso al micrófono en Android, cierra otras llamadas y prueba sin Bluetooth. También puedes usar el chat en vivo.'));
+  }
+
+  function showDevices(s, devices, current) {
+    if (session !== s) return;
+    micSource.replaceChildren(new Option(L('Default microphone', 'Micrófono predeterminado'), ''));
+    for (const device of devices) {
+      if (device.deviceId === 'default') continue;
+      const name = device.label || L('Microphone ', 'Micrófono ') + micSource.length;
+      micSource.add(new Option(name, device.deviceId));
+    }
+    micSource.value = current || '';
+    update(s);
+  }
+
+  async function reconnectMic(s, deviceId) {
+    if (!s?.voice || (!s.client && !s.checking) || s.reconnecting || s.muted) return;
     s.reconnecting = true;
     update(s);
     notice('');
     try {
-      // Reopen the default input at the device's native sample rate in this call.
-      await s.client.changeInputDevice({});
-      if (session === s && s.mode !== 'speaking' && !s.transcribed) {
-        notice(L('Mic reconnected. Please repeat your question.', 'Micrófono reconectado. Repite tu pregunta.'));
+      if (s.input) {
+        s.soundFrames = 0;
+        // Release the old Android capture before reacquiring it. A manual
+        // retry toggles signal processing in case the phone suppresses speech.
+        await s.input.setDevice({inputDeviceId: deviceId, raw: deviceId === undefined && !s.input.raw});
+      } else {
+        await s.client.changeInputDevice({});
       }
-    } catch {
-      if (session === s) notice(L('Check microphone access in your browser or type below.', 'Revisa el permiso del micrófono o escribe aquí abajo.'));
+      if (session === s && !s.checking && s.mode !== 'speaking') {
+        notice(L('Please repeat your question.', 'Repite tu pregunta.'));
+      }
+    } catch (error) {
+      if (s.input) micFailed(s, error);
+      else if (session === s) notice(L('Check microphone access in your browser or type below.', 'Revisa el permiso del micrófono o escribe aquí abajo.'));
     } finally {
       s.reconnecting = false;
       update(s);
     }
   }
   retryMic.addEventListener('click', () => reconnectMic(session));
+  micSource.addEventListener('change', () => reconnectMic(session, micSource.value));
+
+  async function checkAndroidMic(s) {
+    s.checking = true;
+    s.soundFrames = 0;
+    s.input = new window.SakuMicrophone(rms => {
+      if (session !== s || !s.checking || s.reconnecting || !s.ready) return;
+      levels.style.setProperty('--signal', String(Math.min(1, rms * 45)));
+      // Require several audible frames, ignoring isolated clicks.
+      s.soundFrames = rms > 0.003 ? s.soundFrames + 1 : Math.max(0, s.soundFrames - 1);
+      if (s.soundFrames >= 4) s.acceptSignal(true);
+    }, (devices, current) => showDevices(s, devices, current), error => micFailed(s, error));
+    const signal = new Promise(resolve => { s.acceptSignal = resolve; });
+    update(s);
+    get('mic-help').textContent = L('Allow microphone access when prompted.', 'Permite el acceso al micrófono cuando Chrome te lo pida.');
+    s.connectTimer = setTimeout(() => micFailed(s, 'timeout'), 30000);
+    await s.input.open();
+    if (session !== s) return false;
+    s.ready = true;
+    update(s);
+    get('mic-help').textContent = L('This check stays on your phone. The call starts when we detect sound.',
+      'La prueba se hace en tu móvil. La llamada empieza cuando detectemos sonido.');
+    bar.scrollIntoView({block:'center'});
+    s.retryTimer = setTimeout(() => {
+      if (session !== s || !s.checking || s.reconnecting) return;
+      get('mic-help').textContent = L('No signal yet. Check Android’s microphone switch or try another input. Say “hello” again.',
+        'Aún no hay señal. Activa el micrófono de Android o prueba otra entrada. Repite «hola».');
+      if (!s.input.raw && !s.input.deviceId) reconnectMic(s);
+    }, 5000);
+    if (!await signal || session !== s) return false;
+    clearTimeout(s.retryTimer);
+    clearTimeout(s.connectTimer);
+    s.checking = false;
+    update(s);
+    return true;
+  }
 
   function monitorMic(s) {
     if (!s.client.getInputVolume) return;
-    const android = /Android/i.test(navigator.userAgent);
     let silentSince, recovered = false;
     s.meter = setInterval(() => {
       if (session !== s || s.muted || s.reconnecting || s.mode === 'speaking' || !s.greeted) {
@@ -144,14 +231,17 @@
       }
       const volume = s.client.getInputVolume();
       levels.style.setProperty('--signal', String(Math.min(1, volume * 5)));
-      if (volume > 0.002 || s.transcribed) {
+      if (!s.input || volume > 0.0001) {
         silentSince = 0;
         return;
       }
       silentSince ||= Date.now();
-      if (android && !recovered && Date.now() - silentSince >= 5500) {
+      if (!recovered && Date.now() - silentSince >= 5500) {
         recovered = true;
         reconnectMic(s);
+      } else if (recovered && Date.now() - silentSince >= 10000) {
+        notice(L('No signal. Try another microphone or type your question.', 'Sin señal. Prueba otro micrófono o escribe tu pregunta.'));
+        silentSince = 0;
       }
     }, 100);
   }
@@ -225,6 +315,14 @@
       unavailable(s, voice && !navigator.mediaDevices ? 'microphone' : '');
       return;
     }
+    if (voice && /Android/i.test(navigator.userAgent)) {
+      try {
+        if (!await checkAndroidMic(s)) return;
+      } catch (error) {
+        micFailed(s, error);
+        return;
+      }
+    }
     s.connectTimer = setTimeout(() => unavailable(s), 20000);
     try {
       const client = await loadClient();
@@ -232,6 +330,7 @@
       const history = context.slice();
       const conn = await client.startSession({
         agentId,
+        checkedInput: s.input,
         connectionType:'websocket',
         textOnly:!voice,
         overrides:{agent:{language:lang}},
@@ -249,7 +348,6 @@
         onMessage: ({role, message:text}) => {
           if (session !== s || !text?.trim()) return;
           if (role === 'user') {
-            s.transcribed = true;
             notice('');
             if (text.trim() !== s.waiting) remember(text,true);
             return;
@@ -373,6 +471,7 @@
     const names = L(['Padel club','Hotel events','Car dealership'],['Club de pádel','Eventos de hotel','Concesionario']);
     for (const option of business.options) option.textContent = names[option.index];
     label(get('restart'), L('Start over','Reiniciar'));
+    micSource.setAttribute('aria-label', L('Microphone','Micrófono'));
     retryMic.textContent = L('Reconnect microphone','Reconectar micrófono');
     label(get('speak-send'), L('Send message','Enviar mensaje'));
     log.setAttribute('aria-label', L('Demo conversation','Conversación de prueba'));

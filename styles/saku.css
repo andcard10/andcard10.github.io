@@ -225,6 +225,16 @@ nav a { padding-block: 12px }
 [data-audio=listening] .audio-bars i { background: #a6d8ac; height: calc(3px + var(--signal, 0) * 12px); transition: height .1s }
 [data-audio=listening] .audio-bars i:nth-child(2n) { height: calc(3px + var(--signal, 0) * 22px) }
 #retry-mic { margin-top: 8px; font-size: 14px }
+#mic-check { padding-top: 14px }
+#mic-help { margin: 4px 0; line-height: 1.4; font-size: 14px }
+#mic-source { display: block; width: 100%; font: inherit; padding: 9px 10px; background: var(--paper); border: 1px solid var(--rule); border-radius: 9px; margin-top: 12px }
+#desk[data-checking] .thread { display: none }
+#desk[data-checking] .desk-tools { padding-top: var(--edge) }
+#desk[data-checking] #compose { display: none }
+#desk[data-checking] #elapsed { display: none }
+#desk[data-checking] .audio-bars { display: flex }
+#desk[data-checking] #call-state { white-space: normal }
+#desk[data-checking] #hangup { min-height: 40px }
 .audio-bars i:nth-child(2n) { animation-delay: -.3s !important }
 .audio-bars i:nth-child(3) { animation-delay: -.65s !important }
 @keyframes voice { to { height: 21px } }
@@ -478,7 +488,11 @@ footer { border-top: 1px solid var(--rule) }
 .agent-intro { display: grid; grid-template-columns: 55% 45%; align-items: end; padding-top: 5vw }
 .agent-intro > div { padding-bottom: 5vw }
 .agent-intro h1 { font-size: clamp(38px, 5.65vw, 88px) }
-.agent-intro img { width: 100%; height: auto; mix-blend-mode: multiply; filter: brightness(1.06) }
+.agent-intro img {
+  width: 100%; height: auto; align-self: center;
+  mix-blend-mode: multiply; filter: brightness(1.065);
+  mask-image: radial-gradient(ellipse closest-side, black 86%, transparent 119%);
+}
 .catalog { border-top: 1px solid var(--rule); padding-block: clamp(40px, 6vw, 90px); display: grid; grid-template-columns: 25% 1fr; gap: 6vw; align-items: start }
 .catalog nav { position: sticky; top: 36px; display: grid; gap: 0 }
 .catalog nav a { display: flex; align-items: center; gap: 14px; border-bottom: 1px solid var(--rule) }
