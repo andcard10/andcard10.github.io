@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" fill="#d83a23">
+  <path transform="rotate(0 24 24)" d="M24 20C18 16 14 10 17 2Q19 1 21 1L24 5 27 1Q29 1 31 2C34 10 30 16 24 20Z"/>
+  <path transform="rotate(72 24 24)" d="M24 20C18 16 14 10 17 2Q19 1 21 1L24 5 27 1Q29 1 31 2C34 10 30 16 24 20Z"/>
+  <path transform="rotate(144 24 24)" d="M24 20C18 16 14 10 17 2Q19 1 21 1L24 5 27 1Q29 1 31 2C34 10 30 16 24 20Z"/>
+  <path transform="rotate(216 24 24)" d="M24 20C18 16 14 10 17 2Q19 1 21 1L24 5 27 1Q29 1 31 2C34 10 30 16 24 20Z"/>
+  <path transform="rotate(288 24 24)" d="M24 20C18 16 14 10 17 2Q19 1 21 1L24 5 27 1Q29 1 31 2C34 10 30 16 24 20Z"/>
+  <circle cx="24" cy="24" r="2.1"/>
+</svg>

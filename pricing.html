@@ -1,412 +1,127 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Pricing · SAKU AI</title>
-<meta name="description" content="Zero Missed Leads for WhatsApp and your website. Founding clients pay $997 for setup, then $297 a month after the agent books the third real appointment.">
-<link rel="canonical" href="https://andcard10.github.io/pricing">
-<meta property="og:title" content="Pricing · SAKU AI">
-<meta property="og:description" content="Zero Missed Leads for WhatsApp and your website. Founding clients pay $997 for setup, then $297 a month after the agent books the third real appointment.">
-<meta property="og:type" content="website">
-<meta property="og:url" content="https://andcard10.github.io/pricing">
-<script src="https://cdn.tailwindcss.com"></script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Albert+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-<style>
-  :root{
-    --washi:#F7F2EA;
-    --washi2:#F1EAE0;
-    --card:#FDFBF6;
-    --sumi:#1C1B18;
-    --body-c:#6E6A61;
-    --shu:#BF5B38;
-    --shu-deep:#A54A2B;
-    --blush:#F0DCCC;
-    --line:#E4DCCD;
-    --line2:#D8CFBE;
-    --dark:#24221E;
-  }
-  html{scroll-behavior:smooth}
-  body{font-family:'Albert Sans',sans-serif;background:var(--washi);color:var(--body-c);margin:0}
-  ::selection{background:var(--shu);color:var(--washi)}
-
-  .display{font-family:'Zen Kaku Gothic New',sans-serif;font-weight:500;color:var(--sumi);letter-spacing:-0.005em}
-  .jp{font-family:'Zen Kaku Gothic New',sans-serif}
-  .eyebrow{font-family:'Zen Kaku Gothic New',sans-serif;font-size:12px;letter-spacing:.3em;color:var(--shu-deep);text-transform:uppercase;font-weight:500}
-  .eyebrow-dim{font-family:'Zen Kaku Gothic New',sans-serif;font-size:11px;letter-spacing:.26em;color:#A29A8C;text-transform:uppercase;font-weight:500}
-  .container-site{max-width:1240px;margin:0 auto;padding:0 clamp(20px,4.5vw,40px)}
-  .lead{font-size:clamp(15.5px,2.2vw,17px);line-height:1.85;color:var(--body-c)}
-
-  .hairline{flex:1;height:1px;align-self:center;background:var(--line2)}
-
-  .btn{transition:transform .22s cubic-bezier(.2,.9,.3,1.4),opacity .2s ease;font-weight:500;border-radius:6px;font-family:'Zen Kaku Gothic New',sans-serif;letter-spacing:.04em}
-  .btn:hover{transform:translateY(-2px)}
-  .btn:active{transform:translateY(0);opacity:.9}
-  .btn:focus-visible{outline:2px solid var(--shu);outline-offset:3px}
-  .btn-shu{background:var(--shu);color:#FBF4EC}
-  .btn-sumi{border:1px solid var(--sumi);color:var(--sumi);background:transparent}
-
-  .nav-link{font-size:14px;color:var(--sumi);font-weight:500;transition:opacity .2s ease;letter-spacing:.02em}
-  .nav-link:hover{opacity:.55}
-  .nav-link:focus-visible{outline:2px solid var(--shu);outline-offset:3px}
-
-  /* mobile drawer */
-  .mnav{position:fixed;inset:0;z-index:60;background:rgba(28,27,24,.45);opacity:0;pointer-events:none;transition:opacity .3s ease}
-  .mnav.open{opacity:1;pointer-events:auto}
-  .mnav-panel{position:absolute;top:0;right:0;width:min(320px,84vw);height:100%;background:var(--washi);padding:26px 28px;display:flex;flex-direction:column;transform:translateX(100%);transition:transform .35s cubic-bezier(.22,1,.36,1)}
-  .mnav.open .mnav-panel{transform:none}
-  .mnav-link{font-family:'Zen Kaku Gothic New',sans-serif;font-size:21px;font-weight:500;color:var(--sumi);padding:16px 0;border-bottom:1px solid var(--line);display:block}
-  .mnav-link:focus-visible{outline:2px solid var(--shu);outline-offset:3px}
-  @media (min-width:768px){#mnav-open{display:none!important}}
-
-  .ticker{overflow:hidden;background:var(--washi2);border-top:1px solid var(--line2);border-bottom:1px solid var(--line2)}
-  .ticker-track{display:flex;width:max-content;animation:tick 32s linear infinite}
-  .ticker-track span{font-family:'Zen Kaku Gothic New',sans-serif;font-size:12px;letter-spacing:.22em;color:#8D8575;padding:15px 0;font-weight:500}
-  .ticker-track b{color:var(--shu-deep);font-weight:700}
-  @keyframes tick{from{transform:translateX(0)}to{transform:translateX(-50%)}}
-
-  .tile{
-    background:var(--card);border:1px solid var(--line);border-radius:10px;
-    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;
-    transition:transform .25s cubic-bezier(.2,.9,.3,1.4);
-    cursor:pointer;position:relative;
-  }
-  .tile:hover{transform:translateY(-3px);border-color:#D8B29A}
-  .tile:active{transform:translateY(-1px)}
-  .tile:focus-visible{outline:2px solid var(--shu);outline-offset:2px}
-  .tile svg{color:var(--shu)}
-  .tile span{font-size:11.5px;color:var(--body-c);font-weight:500;letter-spacing:.02em;text-align:center;padding:0 6px}
-
-  .step-cell{position:relative;display:flex;justify-content:center}
-  @media (min-width:768px){
-    .step-cell:not(:last-child)::after{
-      content:"";position:absolute;top:50%;left:calc(50% + 44px);width:calc(100% - 88px);
-      background-image:repeating-linear-gradient(90deg,var(--line2) 0 2px,transparent 2px 10px);
-      height:1.5px;transform:translateY(-50%);
-    }
-  }
-  .step-num{
-    width:56px;height:56px;display:flex;align-items:center;justify-content:center;
-    border:1.5px solid var(--sumi);color:var(--sumi);border-radius:9999px;background:transparent;
-    font-family:'Zen Kaku Gothic New',sans-serif;font-size:15px;font-weight:500;letter-spacing:.05em;
-  }
-
-  .quote-card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:clamp(26px,4vw,36px) clamp(22px,3.5vw,30px) 38px}
-
-  .feature-icon{
-    width:46px;height:46px;background:#F5E7DA;border-radius:9999px;
-    display:flex;align-items:center;justify-content:center;flex-shrink:0;color:var(--shu-deep);
-  }
-
-  .footer-link{display:block;font-size:14.5px;color:#9A938A;margin-bottom:16px;transition:opacity .2s ease}
-  .footer-link:hover{opacity:.6}
-  .footer-link:focus-visible{outline:2px solid #D98A66;outline-offset:2px}
-
-  .tategaki{
-    writing-mode:vertical-rl;text-orientation:upright;
-    font-family:'Zen Kaku Gothic New',sans-serif;letter-spacing:.5em;font-weight:500;
-  }
-
-  .ind-card{transition:transform .35s cubic-bezier(.22,1,.36,1)}
-  .ind-card:hover{transform:translateY(-5px)}
-  .ind-card .ghost-k{color:#F7F2EA;opacity:.09;transition:opacity .35s ease}
-  .ind-card:hover .ghost-k{opacity:.2}
-
-  /* booking form */
-  .field{
-    width:100%;background:transparent;border:1px solid var(--line2);border-radius:8px;
-    padding:13px 15px;font-family:'Albert Sans',sans-serif;font-size:15px;color:var(--sumi);
-  }
-  .field::placeholder{color:#B4AA97}
-  .field:focus{outline:2px solid var(--shu);outline-offset:0;border-color:var(--shu)}
-  .flabel{font-family:'Zen Kaku Gothic New',sans-serif;font-size:11px;letter-spacing:.18em;color:#8D8575;text-transform:uppercase;font-weight:500;display:block;margin-bottom:8px}
-
-  .sweep{animation:sweepx 10s ease-in-out infinite alternate}
-  @keyframes sweepx{from{transform:translateX(0)}to{transform:translateX(392px)}}
-  .pulse-dot{transform-box:fill-box;transform-origin:center;animation:halo 3s ease-out infinite}
-  @keyframes halo{0%{transform:scale(.4);opacity:.6}70%{transform:scale(1.6);opacity:0}100%{transform:scale(1.6);opacity:0}}
-  .bob{animation:bobber 5.5s ease-in-out infinite alternate}
-  @keyframes bobber{from{transform:translateY(0)}to{transform:translateY(-5px)}}
-
-  .reveal.pre{opacity:0;transform:translateY(26px)}
-  .reveal.in{opacity:1;transform:none;transition:opacity .8s ease,transform .8s cubic-bezier(.22,1,.36,1)}
-
-  @media (prefers-reduced-motion: reduce){
-    *{animation:none!important;transition:none!important}
-    .reveal{opacity:1;transform:none}
-    .sweep{opacity:0}
-  }
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Zero Missed Leads pricing · SAKU AI</title>
+  <meta name="description" content="See the $997 setup, the $297 monthly fee after three real appointments and the conditions of our 30-day guarantee.">
+  <meta name="theme-color" content="#faf8f3">
+  <link rel="canonical" href="https://andcard10.github.io/pricing">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Zero Missed Leads pricing · SAKU AI">
+  <meta property="og:description" content="See the $997 setup, the $297 monthly fee after three real appointments and the conditions of our 30-day guarantee.">
+  <meta property="og:url" content="https://andcard10.github.io/pricing">
+  <meta property="og:image" content="https://andcard10.github.io/assets/fuji.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/saku.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles/saku.css">
+  <noscript><style>
+    .sample-instructions, .choices, .menu-toggle, .watch[href="#industries"], .estimate { display: none }
+    .nav-wrap { flex-wrap: wrap; padding-block: 12px }
+    #menu { position: static; order: 3; display: flex; flex-wrap: wrap; gap: 10px 18px; box-shadow: none; padding: 0 }
+    #menu a { font-size: 14px; padding: 6px 0; border: none }
+  </style></noscript>
+  <script src="saku.js" defer></script>
+  <script src="concierge.js" defer></script>
 </head>
-<body>
-
-<!-- ================= NAV ================= -->
-<header style="border-bottom:1px solid var(--line);background:rgba(247,242,234,.92);backdrop-filter:blur(10px);position:sticky;top:0;z-index:40">
-  <div class="container-site flex items-center justify-between" style="height:68px">
-    <a href="index.html" class="flex items-baseline gap-3 nav-link" aria-label="Saku AI home">
-      <span class="jp" style="font-size:17px;font-weight:700;letter-spacing:.42em;color:var(--shu)">SAKU</span>
-      <span class="jp" style="font-size:12px;font-weight:500;letter-spacing:.3em;color:var(--sumi)">AI</span>
-    </a>
-    <nav class="hidden md:flex items-center gap-9" aria-label="Main">
-      <a class="nav-link" href="index.html">Home</a>
-      <a class="nav-link" href="index.html#engine">Engine</a>
-      <a class="nav-link" href="pricing.html" aria-current="page" style="color:var(--shu-deep);border-bottom:2px solid var(--shu);padding-bottom:3px">Pricing</a>
-      <a class="nav-link" href="workshop.html">Workshop</a>
+<body class="pricing">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap nav-wrap">
+    <a class="brand" aria-label="SAKU AI home" href="index.html"><img src="assets/saku.svg" width="39" height="39" alt="">SAKU<span>AI</span></a>
+    <nav id="menu" aria-label="Main">
+      <a href="index.html#method">How it works</a>
+      <a href="index.html#industries">Use cases</a>
+      <a href="pricing.html" aria-current="page">Pricing</a>
+      <a href="workshop.html">Workshop</a>
     </nav>
-    <div class="flex items-center gap-3">
-      <a href="#book" class="btn btn-shu inline-flex items-center justify-center" style="padding:10px 20px;font-size:13px">Book a demo</a>
-      <button id="mnav-open" class="md:hidden" aria-label="Open menu" aria-expanded="false" style="width:42px;height:42px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;background:transparent;border:1px solid var(--line2);border-radius:8px;cursor:pointer">
-        <span style="width:18px;height:1.5px;background:var(--sumi);display:block"></span>
-        <span style="width:18px;height:1.5px;background:var(--sumi);display:block"></span>
-        <span style="width:18px;height:1.5px;background:var(--sumi);display:block"></span>
-      </button>
-    </div>
+    <a class="btn ink" href="#book">Book a demo <svg class="arrow" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
+    <button class="menu-toggle" type="button" aria-controls="menu" aria-expanded="false" aria-label="Open menu"><span></span><span></span></button>
   </div>
 </header>
-
-<!-- mobile drawer -->
-<div id="mnav" class="mnav" aria-hidden="true">
-  <div class="mnav-panel">
-    <div class="flex items-center justify-between" style="margin-bottom:26px">
-      <span class="jp" style="font-size:15px;font-weight:700;letter-spacing:.42em;color:var(--shu)">SAKU</span>
-      <button id="mnav-close" aria-label="Close menu" style="width:40px;height:40px;background:transparent;border:1px solid var(--line2);border-radius:8px;cursor:pointer;color:var(--sumi);font-size:17px">✕</button>
+<main id="main">
+  <section class="price-page wrap" id="pricing" aria-labelledby="price-title">
+    <div class="price-intro">
+      <p class="kicker">Zero Missed Leads</p>
+      <h1 id="price-title">Founding price<span class="stop">.</span></h1>
+      <p class="lede">For the first three clients. One business, WhatsApp and website, up to 300 lead conversations a month.</p>
     </div>
-    <nav aria-label="Mobile">
-      <a class="mnav-link" href="index.html">Home</a>
-      <a class="mnav-link" href="index.html#engine">Engine</a>
-      <a class="mnav-link" href="pricing.html" aria-current="page" style="color:var(--shu-deep)">Pricing</a>
-      <a class="mnav-link" href="workshop.html">Workshop</a>
-    </nav>
-    <a href="#book" class="btn btn-shu text-center" style="padding:16px 20px;font-size:15px;margin-top:28px">Book a demo</a>
-    <span class="tategaki jp" aria-hidden="true" style="margin:auto auto 0 0;font-size:15px;color:#C9BFB0;padding-top:30px">咲く成長</span>
-  </div>
-</div>
-
-<main>
-<!-- ================= PRICING ================= -->
-<section id="pricing" style="scroll-margin-top:68px;background:var(--washi);padding-top:clamp(60px,9.5vw,108px);padding-bottom:clamp(60px,9vw,104px)">
-  <div class="container-site">
-    <div style="max-width:660px">
-      <p class="eyebrow reveal">料金 · PRICING</p>
-      <h1 class="display reveal" style="font-size:clamp(34px,6.4vw,54px);line-height:1.14;margin-top:16px;text-wrap:pretty">
-        Zero Missed Leads.<br><span style="color:#8D8575">One price, on the page.</span>
-      </h1>
-      <p class="lead reveal" style="max-width:540px;margin-top:26px">
-        Every lead that writes on WhatsApp or your website gets an answer in under a minute, day or night. The qualified ones get booked into your calendar.
-      </p>
-    </div>
-
-    <div class="grid grid-cols-1 lg:grid-cols-[.92fr_1.08fr] items-start" style="gap:clamp(32px,5vw,72px);margin-top:clamp(40px,6vw,64px)">
-
-      <!-- price card -->
-      <div class="reveal" style="background:var(--card);border:1px solid var(--line);border-radius:14px;padding:clamp(26px,4vw,40px);box-shadow:0 1px 2px rgba(28,27,24,.03),0 18px 44px rgba(28,27,24,.05)">
-        <h2 class="jp" style="font-size:11px;letter-spacing:.24em;line-height:1.7;color:var(--shu-deep);font-weight:500;margin:0">FOUNDING PRICE · FIRST 3 CLIENTS</h2>
-
-        <div style="margin-top:clamp(22px,3.5vw,30px)">
-          <p class="display" style="font-size:clamp(60px,9vw,88px);line-height:1;letter-spacing:-.02em;margin:0"><span style="font-size:.44em;vertical-align:.92em;margin-right:.08em;letter-spacing:0">$</span>997</p>
-          <p style="font-size:15px;line-height:1.7;margin-top:12px;color:var(--body-c)">setup, paid before the build starts</p>
-        </div>
-
-        <div style="border-top:1px solid var(--line);margin-top:26px;padding-top:26px">
-          <p class="display" style="font-size:clamp(60px,9vw,88px);line-height:1;letter-spacing:-.02em;margin:0"><span style="font-size:.44em;vertical-align:.92em;margin-right:.08em;letter-spacing:0">$</span>297<span style="font-family:'Albert Sans',sans-serif;font-size:16px;font-weight:500;letter-spacing:.01em;color:var(--body-c);margin-left:6px"> / month</span></p>
-          <p style="font-size:15px;line-height:1.7;margin-top:12px;color:var(--body-c);max-width:340px">starts only after the agent books your 3rd real appointment</p>
-        </div>
-
-        <p style="border-top:1px solid var(--line);margin-top:26px;padding-top:22px;font-size:13.5px;line-height:1.75;color:var(--body-c)">Founding clients keep $297 for 12 months. Cancel the monthly any time. No contract. Prices in USD.</p>
-
-        <p class="flex items-center gap-3" style="margin-top:18px;font-size:14.5px;font-weight:500;color:var(--sumi)">
-          <span aria-hidden="true" style="width:7px;height:7px;border-radius:9999px;background:var(--shu);flex-shrink:0"></span>
-          We take 2 new clients a month.
-        </p>
-
-        <a href="#book" class="btn btn-shu flex w-full items-center justify-center" style="margin-top:26px;padding:16px 20px;font-size:15px">Book a demo</a>
+    <div class="price-spread">
+      <div class="quote">
+        <div><h2>One-time setup</h2><strong>$997</strong><p>Paid in full before we start the build.</p></div>
+        <div><h2>Monthly service</h2><strong>$297<small> / month</small></strong><p>Starts only after the agent books your third real appointment.</p></div>
+        <p>All prices in USD. Your monthly rate stays fixed for 12 months. Cancel anytime. No contract.</p>
+        <a class="btn primary" href="#book">Book a demo <svg class="arrow" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
+        <small>We take on two new clients per month.</small>
       </div>
-
-      <!-- included + guarantee -->
-      <div class="reveal">
-        <h2 style="font-size:20px;font-weight:700;color:var(--sumi)">What's included</h2>
-        <ul role="list" style="margin-top:14px;border-bottom:1px solid var(--line)">
-          <li class="flex gap-4" style="padding:15px 0;border-top:1px solid var(--line)">
-            <svg aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;margin-top:5px;color:var(--shu)"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
-            <span style="font-size:15.5px;line-height:1.75">The agent on your WhatsApp and your website, trained on your business. It answers only from your content. Anything unusual goes to you.</span>
-          </li>
-          <li class="flex gap-4" style="padding:15px 0;border-top:1px solid var(--line)">
-            <svg aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;margin-top:5px;color:var(--shu)"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
-            <span style="font-size:15.5px;line-height:1.75">It qualifies with your questions and books straight into your Google Calendar.</span>
-          </li>
-          <li class="flex gap-4" style="padding:15px 0;border-top:1px solid var(--line)">
-            <svg aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;margin-top:5px;color:var(--shu)"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
-            <span style="font-size:15.5px;line-height:1.75">A reminder the day before every appointment.</span>
-          </li>
-          <li class="flex gap-4" style="padding:15px 0;border-top:1px solid var(--line)">
-            <svg aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;margin-top:5px;color:var(--shu)"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
-            <span style="font-size:15.5px;line-height:1.75">A morning digest: who wrote, what was promised, what needs a person.</span>
-          </li>
-          <li class="flex gap-4" style="padding:15px 0;border-top:1px solid var(--line)">
-            <svg aria-hidden="true" focusable="false" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="flex-shrink:0;margin-top:5px;color:var(--shu)"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
-            <span style="font-size:15.5px;line-height:1.75">Done for you: one 1-hour call, and we fill in everything from your chat history.</span>
-          </li>
+      <div class="included">
+        <h2>What’s included</h2>
+        <ul class="ticks">
+          <li><b>One hour with your team.</b> We handle setup using your approved content and chat history.</li>
+          <li><b>24/7 replies in under a minute.</b> SAKU answers on WhatsApp and your website. Anything unusual goes to a person.</li>
+          <li><b>Qualification and booking.</b> Your questions, your Google Calendar and a reminder the day before each appointment.</li>
+          <li><b>A morning summary.</b> See who wrote, what was promised and what needs your attention.</li>
         </ul>
-
-        <div class="quote-card" style="margin-top:clamp(28px,4vw,40px)">
-          <div class="flex items-center gap-4">
-            <span class="feature-icon" aria-hidden="true">
-              <svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" focusable="false"><path d="M12 3l7 3v5c0 4.5-3 8.4-7 10-4-1.6-7-5.5-7-10V6l7-3z"/><path d="M9 12l2 2 4-4"/></svg>
-            </span>
-            <h2 style="font-size:20px;font-weight:700;color:var(--sumi)">The guarantee</h2>
-          </div>
-          <p style="font-size:15.5px;line-height:1.85;margin-top:18px;color:#4C4840">If the agent hasn't booked 3 real appointments in 30 days, we keep working on it for free until it does. Two conditions: you answer the agent's escalations within 24 hours, and at least 30 people write to you that month. The agent answers leads. It doesn't create them.</p>
+        <div class="guarantee">
+          <h3>Our 30-day guarantee</h3>
+          <p>If SAKU hasn’t booked three real appointments in 30 days, we keep working for free until it does. You need to answer escalations within 24 hours and receive messages from at least 30 people that month.</p>
+          <p>SAKU works with your existing inquiries. Lead generation is outside the plan.</p>
         </div>
       </div>
     </div>
-
-    <p class="reveal" style="margin-top:clamp(36px,5vw,52px);font-size:13.5px;line-height:1.75;color:var(--body-c)">Scope: one business, WhatsApp and website, up to 300 lead conversations a month.</p>
-  </div>
-</section>
-
-<!-- ================= BOOK ================= -->
-<section id="book" class="relative overflow-hidden" style="scroll-margin-top:68px;background:var(--dark);padding-top:clamp(64px,10vw,110px);padding-bottom:clamp(68px,10vw,116px)">
-  <svg class="absolute" style="left:50%;top:50%;transform:translate(-50%,-50%);opacity:.08" width="560" height="560" viewBox="0 0 560 560" fill="none" aria-hidden="true">
-    <circle cx="280" cy="280" r="240" stroke="#F7F2EA" stroke-width="1.5"/>
-  </svg>
-  <div class="container-site relative z-10 grid grid-cols-1 lg:grid-cols-[1fr_.95fr] items-center" style="gap:clamp(40px,6vw,72px)">
-    <div>
-      <p class="reveal eyebrow" style="color:#D98A66">始める · BEGIN</p>
-      <h2 class="display reveal" style="font-size:clamp(34px,6.4vw,54px);line-height:1.14;color:var(--washi);margin-top:16px">
-        Ready to shift <span style="color:#8FBFA4">gears?</span>
-      </h2>
-      <p class="lead reveal" style="max-width:480px;margin-top:22px;color:#A8A093">
-        Tell us a little about your business and we'll reply within one business day to set up a 30-minute call. No commitment.
-      </p>
-      <p class="reveal" style="margin-top:26px;font-size:14.5px;color:#8D857A">
-        Prefer email? Write us directly:<br>
-        <a href="mailto:andresbravocardozo@gmail.com" class="footer-link" style="display:inline;color:#D98A66;font-size:15px;margin:0">andresbravocardozo@gmail.com</a>
-      </p>
+  </section>
+  <section class="estimate pad" aria-labelledby="cost-heading">
+    <div class="wrap two">
+      <div>
+        <p class="kicker">Break-even calculator</p>
+        <h2 id="cost-heading">What covers the monthly fee<span class="stop">?</span></h2>
+        <p>Use the average amount you keep from each additional booking, after costs and allowing for no-shows. This estimate excludes setup.</p>
+      </div>
+      <div class="math">
+        <label for="value">Average contribution per booking (USD)</label>
+        <div class="money"><span>$</span><input id="value" type="number" inputmode="decimal" min="0.01" max="10000000" step="0.01" value="200" required></div>
+        <output for="value" id="break-even" data-monthly="297" aria-live="polite">2 additional bookings a month cover $297.</output>
+      </div>
     </div>
-
-    <form class="reveal" action="https://formsubmit.co/andresbravocardozo@gmail.com" method="POST"
-      style="background:var(--card);border:1px solid var(--line);border-radius:14px;padding:clamp(24px,4vw,36px)">
-      <input type="hidden" name="_subject" value="New demo request — Saku AI">
-      <input type="hidden" name="_template" value="table">
-      <input type="hidden" name="_captcha" value="false">
-      <input type="hidden" name="_next" value="https://andcard10.github.io/thanks.html">
-      <input type="hidden" name="page" value="pricing">
-      <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
-
-      <div style="margin-bottom:18px">
-        <label class="flabel" for="f-name">Name *</label>
-        <input class="field" id="f-name" type="text" name="name" placeholder="Your name" required>
+  </section>
+  <section class="contact pad" id="book" aria-labelledby="contact-title">
+    <div class="wrap two">
+      <div class="invitation">
+        <p class="kicker">Free 30-minute demo</p>
+        <h2 id="contact-title">Let’s talk about <br>your leads<span class="stop">.</span></h2>
+        <p>Tell us where inquiries get stuck. We’ll reply within one business day to arrange a call and walk through an example for your business.</p>
+        <p class="direct">Prefer email? <a href="mailto:andresbravocardozo@gmail.com">andresbravocardozo@gmail.com</a></p>
       </div>
-      <div style="margin-bottom:18px">
-        <label class="flabel" for="f-company">Company</label>
-        <input class="field" id="f-company" type="text" name="company" placeholder="Company / industry">
-      </div>
-      <div style="margin-bottom:18px">
-        <label class="flabel" for="f-email">Email *</label>
-        <input class="field" id="f-email" type="email" name="email" placeholder="you@company.com" required>
-      </div>
-      <div style="margin-bottom:22px">
-        <label class="flabel" for="f-msg">What would you like to grow?</label>
-        <textarea class="field" id="f-msg" name="message" rows="3" placeholder="A sentence or two is plenty."></textarea>
-      </div>
-      <button type="submit" class="btn btn-shu" style="width:100%;padding:16px;font-size:15px;border:none;cursor:pointer">Request a demo call</button>
-      <p class="jp" style="font-size:10.5px;color:#A29A8C;margin-top:14px;letter-spacing:.14em;text-align:center">30-MINUTE CALL · NO COMMITMENT · USD PRICING</p>
-    </form>
-  </div>
-</section>
+      <form class="lead-form" action="https://formsubmit.co/andresbravocardozo@gmail.com" method="POST">
+        <input type="hidden" name="_subject" value="New demo request — Saku AI">
+        <input type="hidden" name="_template" value="table">
+        <input type="hidden" name="_captcha" value="false">
+        <input type="hidden" name="_next" value="https://andcard10.github.io/thanks.html">
+        <input type="hidden" name="page" value="pricing">
+        <input type="text" name="_honey" hidden tabindex="-1" autocomplete="off" aria-hidden="true">
+        <label for="f-name">Name<input id="f-name" name="name" autocomplete="name" placeholder="Your name" required maxlength="120"></label>
+        <label for="f-company">Company <small>(optional)</small><input id="f-company" name="company" autocomplete="organization" placeholder="Business name" maxlength="150"></label>
+        <label class="wide" for="f-email">Email<input id="f-email" type="email" name="email" autocomplete="email" placeholder="you@company.com" required maxlength="254"></label>
+        <label class="wide" for="f-msg">Where do leads get stuck? <small>(optional)</small><textarea id="f-msg" name="message" rows="3" maxlength="2000" placeholder="We miss WhatsApp messages after hours."></textarea></label>
+        <button type="submit" class="btn primary wide">Request a demo</button>
+        <small class="wide">We use these details to reply to your request. Please leave out customer data.</small>
+      </form>
+    </div>
+  </section>
 </main>
-
-<!-- ================= FOOTER ================= -->
-<footer style="background:#1C1B18">
-  <div class="container-site" style="padding-top:clamp(56px,8vw,90px)">
-    <div class="grid grid-cols-1 md:grid-cols-[1.5fr_1fr_1fr_1fr] gap-10">
-      <div>
-        <div class="flex items-baseline gap-3">
-          <span class="jp" style="font-size:16px;font-weight:700;letter-spacing:.42em;color:var(--shu)">SAKU</span>
-          <span class="jp" style="font-size:11px;font-weight:500;letter-spacing:.3em;color:var(--washi)">AI</span>
-        </div>
-        <p style="font-size:14px;line-height:1.8;color:#8D857A;max-width:270px;margin-top:18px">An AI growth team for high-ticket industries. Strategy, creative, distribution, and lead intelligence · engineered as one machine.</p>
-        <a href="mailto:andresbravocardozo@gmail.com" class="footer-link" style="margin-top:20px;color:#D98A66">andresbravocardozo@gmail.com</a>
-      </div>
-      <div>
-        <p class="eyebrow" style="font-size:11px;margin-bottom:24px;color:#D98A66">仕組み · ENGINE</p>
-        <a href="index.html#engine" class="footer-link">Operating systems</a>
-        <a href="index.html#engine" class="footer-link">Agents</a>
-        <a href="index.html#method" class="footer-link">Method</a>
-      </div>
-      <div>
-        <p class="eyebrow" style="font-size:11px;margin-bottom:24px;color:#D98A66">会社 · COMPANY</p>
-        <a href="index.html#industries" class="footer-link">Industries</a>
-        <a href="pricing.html" class="footer-link">Pricing</a>
-        <a href="workshop.html" class="footer-link">Workshop</a>
-        <a href="#book" class="footer-link">Book a demo</a>
-      </div>
-      <div>
-        <p class="eyebrow" style="font-size:11px;margin-bottom:24px;color:#D98A66">法務 · LEGAL</p>
-        <a href="#" class="footer-link">Privacy Policy</a>
-        <a href="#" class="footer-link">Terms of Service</a>
-      </div>
-    </div>
-
-    <div aria-hidden="true" style="overflow:hidden;height:clamp(64px,15vw,140px);margin-top:clamp(28px,5vw,44px)">
-      <p class="jp text-center" style="font-size:clamp(96px,23vw,220px);font-weight:700;letter-spacing:.18em;color:rgba(247,242,234,.045);line-height:1;margin:14px 0 0">SAKU</p>
-    </div>
-
-    <div class="flex flex-col md:flex-row items-center justify-between gap-4" style="border-top:1px solid rgba(247,242,234,.09);padding:24px 0 28px">
-      <p class="jp" style="font-size:12px;color:#8D857A;letter-spacing:.12em">© 2026 SAKU AI. ALL RIGHTS RESERVED.</p>
-      <div class="flex items-center gap-8">
-        <a href="#" class="footer-link" style="margin:0;font-size:13.5px">Privacy</a>
-        <a href="#" class="footer-link" style="margin:0;font-size:13.5px">Terms</a>
-        <a href="#" class="footer-link flex items-center gap-2" style="margin:0;font-size:13.5px;color:#D98A66">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 010 18M12 3a14 14 0 000 18"/></svg>
-          Español
-        </a>
-      </div>
-    </div>
+<footer>
+  <div class="wrap foot">
+    <a class="brand" aria-label="SAKU AI home" href="index.html"><img src="assets/saku.svg" width="39" height="39" alt="">SAKU<span>AI</span></a>
+    <nav aria-label="Footer">
+      <a href="index.html#method">How it works</a>
+      <a href="index.html#industries">Use cases</a>
+      <a href="pricing.html">Pricing</a>
+      <a href="workshop.html">Workshop</a>
+    </nav>
+    <a href="mailto:andresbravocardozo@gmail.com">andresbravocardozo@gmail.com</a>
   </div>
+  <div class="wrap baseline"><small>© 2026 SAKU AI</small><a href="#main">Back to top ↑</a></div>
 </footer>
-
-<script>
-/* ---------- mobile drawer ---------- */
-(function(){
-  const drawer = document.getElementById('mnav');
-  const openBtn = document.getElementById('mnav-open');
-  const closeBtn = document.getElementById('mnav-close');
-  const set = (open) => {
-    drawer.classList.toggle('open', open);
-    drawer.setAttribute('aria-hidden', String(!open));
-    openBtn.setAttribute('aria-expanded', String(open));
-    document.body.style.overflow = open ? 'hidden' : '';
-  };
-  openBtn.addEventListener('click', () => set(true));
-  closeBtn.addEventListener('click', () => set(false));
-  drawer.addEventListener('click', (e) => { if (e.target === drawer) set(false); });
-  drawer.querySelectorAll('a').forEach(a => a.addEventListener('click', () => set(false)));
-  window.addEventListener('keydown', (e) => { if (e.key === 'Escape') set(false); });
-})();
-
-/* ---------- scroll reveal (screenshot-safe) ---------- */
-(function(){
-  if (!('IntersectionObserver' in window)) return;
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  const io = new IntersectionObserver((entries) => {
-    entries.forEach(en => { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } });
-  }, { rootMargin: '0px 0px -8% 0px' });
-  window.addEventListener('scroll', function arm(){
-    window.removeEventListener('scroll', arm);
-    document.querySelectorAll('.reveal').forEach(e => {
-      if (e.getBoundingClientRect().top > window.innerHeight * 1.15) {
-        e.classList.add('pre');
-        io.observe(e);
-      }
-    });
-  }, { passive: true });
-})();
-</script>
-
-<!-- SAKU Concierge -->
-<script src="concierge.js" defer></script>
 </body>
 </html>

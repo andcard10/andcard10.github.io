@@ -1,644 +1,158 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>SAKU AI — An AI growth team for high-ticket industries</title>
-<script src="https://cdn.tailwindcss.com"></script>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@400;500;700&family=Albert+Sans:wght@400;500;600&display=swap" rel="stylesheet">
-<style>
-  :root{
-    --washi:#F7F2EA;
-    --washi2:#F1EAE0;
-    --card:#FDFBF6;
-    --sumi:#1C1B18;
-    --body-c:#6E6A61;
-    --shu:#BF5B38;
-    --shu-deep:#A54A2B;
-    --blush:#F0DCCC;
-    --line:#E4DCCD;
-    --line2:#D8CFBE;
-    --dark:#24221E;
-  }
-  html{scroll-behavior:smooth}
-  body{font-family:'Albert Sans',sans-serif;background:var(--washi);color:var(--body-c);margin:0}
-  ::selection{background:var(--shu);color:var(--washi)}
-
-  .display{font-family:'Zen Kaku Gothic New',sans-serif;font-weight:500;color:var(--sumi);letter-spacing:-0.005em}
-  .jp{font-family:'Zen Kaku Gothic New',sans-serif}
-  .eyebrow{font-family:'Zen Kaku Gothic New',sans-serif;font-size:12px;letter-spacing:.3em;color:var(--shu-deep);text-transform:uppercase;font-weight:500}
-  .eyebrow-dim{font-family:'Zen Kaku Gothic New',sans-serif;font-size:11px;letter-spacing:.26em;color:#A29A8C;text-transform:uppercase;font-weight:500}
-  .container-site{max-width:1240px;margin:0 auto;padding:0 clamp(20px,4.5vw,40px)}
-  .lead{font-size:clamp(15.5px,2.2vw,17px);line-height:1.85;color:var(--body-c)}
-
-  .hairline{flex:1;height:1px;align-self:center;background:var(--line2)}
-
-  .btn{transition:transform .22s cubic-bezier(.2,.9,.3,1.4),opacity .2s ease;font-weight:500;border-radius:6px;font-family:'Zen Kaku Gothic New',sans-serif;letter-spacing:.04em}
-  .btn:hover{transform:translateY(-2px)}
-  .btn:active{transform:translateY(0);opacity:.9}
-  .btn:focus-visible{outline:2px solid var(--shu);outline-offset:3px}
-  .btn-shu{background:var(--shu);color:#FBF4EC}
-  .btn-sumi{border:1px solid var(--sumi);color:var(--sumi);background:transparent}
-
-  .nav-link{font-size:14px;color:var(--sumi);font-weight:500;transition:opacity .2s ease;letter-spacing:.02em}
-  .nav-link:hover{opacity:.55}
-  .nav-link:focus-visible{outline:2px solid var(--shu);outline-offset:3px}
-
-  /* mobile drawer */
-  .mnav{position:fixed;inset:0;z-index:60;background:rgba(28,27,24,.45);opacity:0;pointer-events:none;transition:opacity .3s ease}
-  .mnav.open{opacity:1;pointer-events:auto}
-  .mnav-panel{position:absolute;top:0;right:0;width:min(320px,84vw);height:100%;background:var(--washi);padding:26px 28px;display:flex;flex-direction:column;transform:translateX(100%);transition:transform .35s cubic-bezier(.22,1,.36,1)}
-  .mnav.open .mnav-panel{transform:none}
-  .mnav-link{font-family:'Zen Kaku Gothic New',sans-serif;font-size:21px;font-weight:500;color:var(--sumi);padding:16px 0;border-bottom:1px solid var(--line);display:block}
-  .mnav-link:focus-visible{outline:2px solid var(--shu);outline-offset:3px}
-  @media (min-width:768px){#mnav-open{display:none!important}}
-
-  .ticker{overflow:hidden;background:var(--washi2);border-top:1px solid var(--line2);border-bottom:1px solid var(--line2)}
-  .ticker-track{display:flex;width:max-content;animation:tick 32s linear infinite}
-  .ticker-track span{font-family:'Zen Kaku Gothic New',sans-serif;font-size:12px;letter-spacing:.22em;color:#8D8575;padding:15px 0;font-weight:500}
-  .ticker-track b{color:var(--shu-deep);font-weight:700}
-  @keyframes tick{from{transform:translateX(0)}to{transform:translateX(-50%)}}
-
-  .tile{
-    background:var(--card);border:1px solid var(--line);border-radius:10px;
-    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;
-    transition:transform .25s cubic-bezier(.2,.9,.3,1.4);
-    cursor:pointer;position:relative;
-  }
-  .tile:hover{transform:translateY(-3px);border-color:#D8B29A}
-  .tile:active{transform:translateY(-1px)}
-  .tile:focus-visible{outline:2px solid var(--shu);outline-offset:2px}
-  .tile svg{color:var(--shu)}
-  .tile span{font-size:11.5px;color:var(--body-c);font-weight:500;letter-spacing:.02em;text-align:center;padding:0 6px}
-
-  .step-cell{position:relative;display:flex;justify-content:center}
-  @media (min-width:768px){
-    .step-cell:not(:last-child)::after{
-      content:"";position:absolute;top:50%;left:calc(50% + 44px);width:calc(100% - 88px);
-      background-image:repeating-linear-gradient(90deg,var(--line2) 0 2px,transparent 2px 10px);
-      height:1.5px;transform:translateY(-50%);
-    }
-  }
-  .step-num{
-    width:56px;height:56px;display:flex;align-items:center;justify-content:center;
-    border:1.5px solid var(--sumi);color:var(--sumi);border-radius:9999px;background:transparent;
-    font-family:'Zen Kaku Gothic New',sans-serif;font-size:15px;font-weight:500;letter-spacing:.05em;
-  }
-
-  .quote-card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:clamp(26px,4vw,36px) clamp(22px,3.5vw,30px) 38px}
-
-  .feature-icon{
-    width:46px;height:46px;background:#F5E7DA;border-radius:9999px;
-    display:flex;align-items:center;justify-content:center;flex-shrink:0;color:var(--shu-deep);
-  }
-
-  .footer-link{display:block;font-size:14.5px;color:#9A938A;margin-bottom:16px;transition:opacity .2s ease}
-  .footer-link:hover{opacity:.6}
-  .footer-link:focus-visible{outline:2px solid #D98A66;outline-offset:2px}
-
-  .tategaki{
-    writing-mode:vertical-rl;text-orientation:upright;
-    font-family:'Zen Kaku Gothic New',sans-serif;letter-spacing:.5em;font-weight:500;
-  }
-
-  .ind-card{transition:transform .35s cubic-bezier(.22,1,.36,1)}
-  .ind-card:hover{transform:translateY(-5px)}
-  .ind-card .ghost-k{color:#F7F2EA;opacity:.09;transition:opacity .35s ease}
-  .ind-card:hover .ghost-k{opacity:.2}
-
-  /* booking form */
-  .field{
-    width:100%;background:transparent;border:1px solid var(--line2);border-radius:8px;
-    padding:13px 15px;font-family:'Albert Sans',sans-serif;font-size:15px;color:var(--sumi);
-  }
-  .field::placeholder{color:#B4AA97}
-  .field:focus{outline:2px solid var(--shu);outline-offset:0;border-color:var(--shu)}
-  .flabel{font-family:'Zen Kaku Gothic New',sans-serif;font-size:11px;letter-spacing:.18em;color:#8D8575;text-transform:uppercase;font-weight:500;display:block;margin-bottom:8px}
-
-  .sweep{animation:sweepx 10s ease-in-out infinite alternate}
-  @keyframes sweepx{from{transform:translateX(0)}to{transform:translateX(392px)}}
-  .pulse-dot{transform-box:fill-box;transform-origin:center;animation:halo 3s ease-out infinite}
-  @keyframes halo{0%{transform:scale(.4);opacity:.6}70%{transform:scale(1.6);opacity:0}100%{transform:scale(1.6);opacity:0}}
-  .bob{animation:bobber 5.5s ease-in-out infinite alternate}
-  @keyframes bobber{from{transform:translateY(0)}to{transform:translateY(-5px)}}
-
-  .reveal.pre{opacity:0;transform:translateY(26px)}
-  .reveal.in{opacity:1;transform:none;transition:opacity .8s ease,transform .8s cubic-bezier(.22,1,.36,1)}
-
-  @media (prefers-reduced-motion: reduce){
-    *{animation:none!important;transition:none!important}
-    .reveal{opacity:1;transform:none}
-    .sweep{opacity:0}
-  }
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Turn inquiries into bookings · SAKU AI</title>
+  <meta name="description" content="SAKU answers and qualifies leads on WhatsApp and your website, books appointments in Google Calendar and hands exceptions to your team.">
+  <meta name="theme-color" content="#faf8f3">
+  <link rel="canonical" href="https://andcard10.github.io/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Turn inquiries into bookings · SAKU AI">
+  <meta property="og:description" content="SAKU answers and qualifies leads on WhatsApp and your website, books appointments in Google Calendar and hands exceptions to your team.">
+  <meta property="og:url" content="https://andcard10.github.io/">
+  <meta property="og:image" content="https://andcard10.github.io/assets/crane.webp">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="assets/saku.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="styles/saku.css">
+  <noscript><style>
+    .sample-instructions, .choices, .menu-toggle, .watch[href="#industries"], .estimate { display: none }
+    .nav-wrap { flex-wrap: wrap; padding-block: 12px }
+    #menu { position: static; order: 3; display: flex; flex-wrap: wrap; gap: 10px 18px; box-shadow: none; padding: 0 }
+    #menu a { font-size: 14px; padding: 6px 0; border: none }
+  </style></noscript>
+  <script src="saku.js" defer></script>
+  <script src="concierge.js" defer></script>
 </head>
-<body>
-
-<!-- ================= NAV ================= -->
-<header style="border-bottom:1px solid var(--line);background:rgba(247,242,234,.92);backdrop-filter:blur(10px);position:sticky;top:0;z-index:40">
-  <div class="container-site flex items-center justify-between" style="height:68px">
-    <a href="index.html" class="flex items-baseline gap-3 nav-link" aria-label="Saku AI home">
-      <span class="jp" style="font-size:17px;font-weight:700;letter-spacing:.42em;color:var(--shu)">SAKU</span>
-      <span class="jp" style="font-size:12px;font-weight:500;letter-spacing:.3em;color:var(--sumi)">AI</span>
-    </a>
-    <nav class="hidden md:flex items-center gap-9" aria-label="Main">
-      <a class="nav-link" href="#engine">Engine</a>
-      <a class="nav-link" href="#method">Method</a>
-      <a class="nav-link" href="#industries">Industries</a>
-      <a class="nav-link" href="pricing.html">Pricing</a>
-      <a class="nav-link" href="workshop.html" style="color:var(--shu-deep)">Workshop</a>
+<body class="landing">
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap nav-wrap">
+    <a class="brand" aria-label="SAKU AI home" href="index.html"><img src="assets/saku.svg" width="39" height="39" alt="">SAKU<span>AI</span></a>
+    <nav id="menu" aria-label="Main">
+      <a href="#method">How it works</a>
+      <a href="#industries">Use cases</a>
+      <a href="pricing.html">Pricing</a>
+      <a href="workshop.html">Workshop</a>
     </nav>
-    <div class="flex items-center gap-3">
-      <a href="#book" class="btn btn-shu inline-flex items-center justify-center" style="padding:10px 20px;font-size:13px">Book a demo</a>
-      <button id="mnav-open" class="md:hidden" aria-label="Open menu" aria-expanded="false" style="width:42px;height:42px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;background:transparent;border:1px solid var(--line2);border-radius:8px;cursor:pointer">
-        <span style="width:18px;height:1.5px;background:var(--sumi);display:block"></span>
-        <span style="width:18px;height:1.5px;background:var(--sumi);display:block"></span>
-        <span style="width:18px;height:1.5px;background:var(--sumi);display:block"></span>
-      </button>
-    </div>
+    <a class="btn ink" href="#book">Book a demo <svg class="arrow" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
+    <button class="menu-toggle" type="button" aria-controls="menu" aria-expanded="false" aria-label="Open menu"><span></span><span></span></button>
   </div>
 </header>
-
-<!-- mobile drawer -->
-<div id="mnav" class="mnav" aria-hidden="true">
-  <div class="mnav-panel">
-    <div class="flex items-center justify-between" style="margin-bottom:26px">
-      <span class="jp" style="font-size:15px;font-weight:700;letter-spacing:.42em;color:var(--shu)">SAKU</span>
-      <button id="mnav-close" aria-label="Close menu" style="width:40px;height:40px;background:transparent;border:1px solid var(--line2);border-radius:8px;cursor:pointer;color:var(--sumi);font-size:17px">✕</button>
+<main id="main">
+  <section class="hero" aria-labelledby="hero-title">
+    <div class="wrap hero-inner">
+      <div class="intro">
+        <p class="kicker">AI booking concierge</p>
+        <h1 id="hero-title">Turn inquiries<br>into bookings<span class="stop">.</span></h1>
+        <p class="lede">SAKU answers leads on WhatsApp and your website in under a minute, qualifies them, and books appointments on your calendar.</p>
+        <div class="actions">
+          <a class="btn primary" href="#book">Book a demo <svg class="arrow" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
+          <a class="watch" href="#industries"><svg viewBox="0 0 28 28" width="26" height="26" aria-hidden="true"><circle cx="14" cy="14" r="12" stroke="currentColor" stroke-width="1.5" fill="none"/><path d="M11 8.9 19.1 14 11 19.1Z" fill="currentColor"/></svg>See it in action</a>
+        </div>
+      </div>
+      <img class="print" src="assets/crane.webp" width="1536" height="1024" fetchpriority="high" alt="A red-crowned crane flying past the rising sun above a mountain ridge">
     </div>
-    <nav aria-label="Mobile">
-      <a class="mnav-link" href="#engine">Engine</a>
-      <a class="mnav-link" href="#method">Method</a>
-      <a class="mnav-link" href="#industries">Industries</a>
-      <a class="mnav-link" href="#proof">Proof</a>
-      <a class="mnav-link" href="pricing.html">Pricing</a>
-      <a class="mnav-link" href="workshop.html" style="color:var(--shu-deep)">Workshop</a>
+  </section>
+  <section class="process" id="method" aria-label="How it works">
+    <div class="wrap steps" id="engine">
+      <article>
+        <svg viewBox="0 0 40 40" aria-hidden="true"><path d="M5 23C1 11 9 5 19 5s16 6 16 14-7 14-16 14q-3 0-6-1l-8 3 2-8Z"/><path class="red" d="M13 19h.2m5.8 0h.2m5.8 0h.2" stroke-width="3.7"/></svg>
+        <div><h3>Reply around the clock</h3><p>Answer questions day or night using information you approve.</p></div>
+      </article>
+      <article>
+        <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="16" cy="13" r="7"/><path d="M3 34c0-7 5-11 13-11s13 4 13 11"/><path class="red" d="m26 16 3.5 3.5L37 11"/></svg>
+        <div><h3>Qualify each lead</h3><p>Ask your screening questions and flag exceptions for your team.</p></div>
+      </article>
+      <article>
+        <svg viewBox="0 0 40 40" aria-hidden="true"><rect x="5" y="8" width="30" height="27" rx="4"/><path d="M5 16h30M13 4v8M27 4v8"/><path class="red" d="m14 25 4 4 8-8"/></svg>
+        <div><h3>Book the appointment</h3><p>Schedule in Google Calendar and send a reminder the day before.</p></div>
+      </article>
+    </div>
+  </section>
+
+  <section id="industries" class="pad example" aria-labelledby="example-title">
+    <div class="wrap two" id="proof">
+      <div>
+        <p class="kicker">Interactive example</p>
+        <h2 id="example-title">What happens<br>after hours<span class="stop">?</span></h2>
+        <p class="sample-instructions">Step into a customer’s shoes. Choose a business, then pick a time or ask for a person.</p>
+        <noscript><p>Here’s how a hotel might handle a wedding inquiry. Enable JavaScript to try both examples.</p></noscript>
+        <div class="choices" role="group" aria-label="Choose an example">
+          <button type="button" data-case="hotel" aria-pressed="true">Hotel events</button>
+          <button type="button" data-case="dealer" aria-pressed="false">Car dealerships</button>
+        </div>
+        <p class="hint">This example uses fictional availability. It won’t send a message or make a booking.</p>
+      </div>
+      <div class="sample">
+        <div class="sample-bar"><img src="assets/saku.svg" alt="" width="28" height="28"><strong>SAKU Concierge</strong><span id="channel">WhatsApp</span></div>
+        <div class="thread" id="thread" aria-live="polite" aria-atomic="true">
+          <p class="visitor">Can we tour the venue for a wedding?</p>
+          <p>Of course. How many guests are you expecting?</p>
+          <p class="visitor">About 80, next June.</p>
+          <p>The garden room seats 100. Would you like to see it on Friday or Saturday?</p>
+        </div>
+        <div class="replies" id="replies"></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="offer-band pad">
+    <div class="wrap two">
+      <div>
+        <p class="kicker">Zero Missed Leads</p>
+        <h2>Pay monthly after the third booking<span class="stop">.</span></h2>
+      </div>
+      <div>
+        <p>The first three clients pay $997 up front for setup. The $297 monthly fee starts only after SAKU books your third real appointment.</p>
+        <a class="text-link" href="pricing.html">View pricing and guarantee <svg class="arrow" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
+      </div>
+    </div>
+  </section>
+  <aside class="workshop-link">
+    <div class="wrap">
+      <div><h3>Exploring AI beyond booking?</h3><p>Bring a workflow to a private, half-day workshop.</p></div>
+      <a class="btn outline" href="workshop.html">Explore the workshop <svg class="arrow" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><path d="M5 19 19 5M5 5h14v14"/></svg></a>
+    </div>
+  </aside>
+  <section class="contact pad" id="book" aria-labelledby="contact-title">
+    <div class="wrap two">
+      <div class="invitation">
+        <p class="kicker">Free 30-minute demo</p>
+        <h2 id="contact-title">Let’s talk about <br>your leads<span class="stop">.</span></h2>
+        <p>Tell us where inquiries get stuck. We’ll reply within one business day to arrange a call and walk through an example for your business.</p>
+        <p class="direct">Prefer email? <a href="mailto:andresbravocardozo@gmail.com">andresbravocardozo@gmail.com</a></p>
+      </div>
+      <form class="lead-form" action="https://formsubmit.co/andresbravocardozo@gmail.com" method="POST">
+        <input type="hidden" name="_subject" value="New demo request — Saku AI">
+        <input type="hidden" name="_template" value="table">
+        <input type="hidden" name="_captcha" value="false">
+        <input type="hidden" name="_next" value="https://andcard10.github.io/thanks.html">
+        <input type="hidden" name="page" value="landing">
+        <input type="text" name="_honey" hidden tabindex="-1" autocomplete="off" aria-hidden="true">
+        <label for="f-name">Name<input id="f-name" name="name" autocomplete="name" placeholder="Your name" required maxlength="120"></label>
+        <label for="f-company">Company <small>(optional)</small><input id="f-company" name="company" autocomplete="organization" placeholder="Business name" maxlength="150"></label>
+        <label class="wide" for="f-email">Email<input id="f-email" type="email" name="email" autocomplete="email" placeholder="you@company.com" required maxlength="254"></label>
+        <label class="wide" for="f-msg">Where do leads get stuck? <small>(optional)</small><textarea id="f-msg" name="message" rows="3" maxlength="2000" placeholder="We miss WhatsApp messages after hours."></textarea></label>
+        <button type="submit" class="btn primary wide">Request a demo</button>
+        <small class="wide">We use these details to reply to your request. Please leave out customer data.</small>
+      </form>
+    </div>
+  </section>
+</main>
+<footer>
+  <div class="wrap foot">
+    <a class="brand" aria-label="SAKU AI home" href="index.html"><img src="assets/saku.svg" width="39" height="39" alt="">SAKU<span>AI</span></a>
+    <nav aria-label="Footer">
+      <a href="#method">How it works</a>
+      <a href="#industries">Use cases</a>
+      <a href="pricing.html">Pricing</a>
+      <a href="workshop.html">Workshop</a>
     </nav>
-    <a href="#book" class="btn btn-shu mnav-book text-center" style="padding:16px 20px;font-size:15px;margin-top:28px">Book a demo</a>
-    <span class="tategaki jp" aria-hidden="true" style="margin:auto auto 0 0;font-size:15px;color:#C9BFB0;padding-top:30px">咲く成長</span>
+    <a href="mailto:andresbravocardozo@gmail.com">andresbravocardozo@gmail.com</a>
   </div>
-</div>
-
-<!-- ================= HERO ================= -->
-<section class="relative overflow-hidden" style="background:var(--washi)">
-  <div id="blush" class="absolute pointer-events-none" aria-hidden="true" style="right:clamp(-260px,-14vw,-120px);top:-24%;width:clamp(420px,72vw,920px);height:clamp(420px,72vw,920px);border-radius:9999px;background:var(--blush)"></div>
-  <span id="ghostk" class="jp absolute pointer-events-none" aria-hidden="true" style="left:-40px;bottom:-110px;font-size:clamp(200px,42vw,380px);font-weight:700;line-height:1;color:rgba(191,91,56,.05)">咲</span>
-  <span class="tategaki absolute hidden xl:block" aria-hidden="true" style="left:18px;top:150px;font-size:13px;color:#B4AA97">咲く成長</span>
-
-  <div class="container-site relative grid grid-cols-1 lg:grid-cols-[1.05fr_.95fr] items-center" style="gap:clamp(40px,5vw,56px);padding-top:clamp(56px,9vw,104px);padding-bottom:clamp(60px,9vw,100px)">
-    <div>
-      <p class="reveal eyebrow" style="font-size:clamp(10px,1.6vw,11.5px)">AIグロースチーム · HIGH-TICKET ONLY</p>
-
-      <h1 class="display reveal" style="font-size:clamp(46px,10vw,86px);line-height:1.12;margin-top:clamp(20px,4vw,30px);font-weight:500">
-        Growth,<br><span style="color:var(--shu)">engineered.</span>
-      </h1>
-
-      <p class="lead reveal" style="max-width:470px;margin-top:clamp(20px,4vw,28px);font-size:clamp(16px,2.4vw,18px)">
-        Saku AI deploys a coordinated team of AI agents — strategy, creative, distribution, lead intelligence — tuned for industries where a single closed deal moves real money.
-      </p>
-
-      <div class="reveal flex flex-wrap items-center gap-4" style="margin-top:clamp(28px,5vw,44px)">
-        <a href="#book" class="btn btn-shu inline-flex items-center justify-center" style="padding:16px 34px;font-size:15px">Book a demo</a>
-        <a href="workshop.html" class="btn btn-sumi inline-flex items-center gap-2 justify-center" style="padding:15px 26px;font-size:14.5px">
-          Start with the workshop
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 12h16M13 5l7 7-7 7"/></svg>
-        </a>
-      </div>
-
-      <p class="reveal jp" style="font-size:11.5px;color:#A29A8C;margin-top:clamp(22px,4vw,30px);letter-spacing:.24em">NO RETAINER THEATER · FIXED SCOPES · USD PRICING</p>
-    </div>
-
-    <!-- growth-curve panel -->
-    <div class="reveal relative" aria-hidden="true">
-      <div style="background:var(--card);border:1px solid var(--line);border-radius:14px;padding:clamp(18px,3vw,30px) clamp(16px,3vw,28px) clamp(14px,2.5vw,22px);box-shadow:0 1px 2px rgba(28,27,24,.03),0 18px 44px rgba(28,27,24,.05)">
-        <div class="flex items-center justify-between flex-wrap gap-2" style="padding:0 6px 16px">
-          <span class="jp" style="font-size:clamp(10.5px,1.7vw,12px);letter-spacing:.24em;font-weight:700;color:var(--sumi)">成長曲線 — GROWTH CURVE</span>
-          <span class="jp" style="font-size:10.5px;letter-spacing:.14em;font-weight:500;color:#A29A8C">CLIENT AVG · 12 MO</span>
-        </div>
-        <svg width="100%" viewBox="0 0 520 380" fill="none" style="display:block">
-          <g stroke="#EDE5D7" stroke-width="1">
-            <path d="M40 20V330M136 20V330M232 20V330M328 20V330M424 20V330M508 20V330"/>
-            <path d="M40 68H508M40 133H508M40 198H508M40 263H508M40 330H508"/>
-          </g>
-          <path d="M40 292 C 90 288, 120 284, 165 282" stroke="#BAB1A0" stroke-width="2.5" stroke-dasharray="1 7" stroke-linecap="round"/>
-          <path d="M165 282 C 230 274, 250 240, 300 212 C 345 187, 370 160, 412 122 C 438 99, 458 82, 480 62 L480 330 L165 330 Z" fill="#BF5B38" opacity=".06"/>
-          <path d="M165 282 C 230 274, 250 240, 300 212 C 345 187, 370 160, 412 122 C 438 99, 458 82, 480 62" stroke="#BF5B38" stroke-width="3.5" stroke-linecap="round"/>
-          <path d="M480 62 C 494 50, 502 42, 512 32" stroke="#A54A2B" stroke-width="3" stroke-dasharray="2 8" stroke-linecap="round"/>
-          <g class="sweep"><path d="M52 20V330" stroke="#BF5B38" stroke-width="1.5" opacity=".22"/></g>
-          <path d="M165 282V330" stroke="#A54A2B" stroke-width="1.5" stroke-dasharray="3 5"/>
-          <text x="165" y="352" text-anchor="middle" font-family="'Zen Kaku Gothic New',sans-serif" font-size="10.5" letter-spacing="3" font-weight="500" fill="#A54A2B">DEPLOY</text>
-          <circle cx="165" cy="282" r="5" fill="#FDFBF6" stroke="#1C1B18" stroke-width="2.2"/>
-          <circle cx="300" cy="212" r="5" fill="#FDFBF6" stroke="#1C1B18" stroke-width="2.2"/>
-          <circle cx="412" cy="122" r="5" fill="#FDFBF6" stroke="#1C1B18" stroke-width="2.2"/>
-          <circle class="pulse-dot" cx="480" cy="62" r="14" stroke="#BF5B38" stroke-width="1.5" fill="none"/>
-          <circle cx="480" cy="62" r="6" fill="#BF5B38" stroke="#1C1B18" stroke-width="1.6"/>
-          <g class="bob">
-            <rect x="340" y="32" width="132" height="28" rx="14" fill="#1C1B18"/>
-            <path d="M472 46 L480 62" stroke="#1C1B18" stroke-width="1.5"/>
-            <text x="406" y="50" text-anchor="middle" font-family="'Zen Kaku Gothic New',sans-serif" font-size="11.5" letter-spacing="1.5" font-weight="500" fill="#F7F2EA">PIPELINE +214%</text>
-          </g>
-          <text x="88" y="374" text-anchor="middle" font-family="'Zen Kaku Gothic New',sans-serif" font-size="10.5" letter-spacing="2" font-weight="500" fill="#A29A8C">Q1</text>
-          <text x="184" y="374" text-anchor="middle" font-family="'Zen Kaku Gothic New',sans-serif" font-size="10.5" letter-spacing="2" font-weight="500" fill="#A29A8C">Q2</text>
-          <text x="280" y="374" text-anchor="middle" font-family="'Zen Kaku Gothic New',sans-serif" font-size="10.5" letter-spacing="2" font-weight="500" fill="#A29A8C">Q3</text>
-          <text x="376" y="374" text-anchor="middle" font-family="'Zen Kaku Gothic New',sans-serif" font-size="10.5" letter-spacing="2" font-weight="500" fill="#A29A8C">Q4</text>
-          <text x="40" y="12" font-family="'Zen Kaku Gothic New',sans-serif" font-size="10.5" letter-spacing="2" font-weight="500" fill="#A29A8C">QUALIFIED PIPELINE · USD</text>
-        </svg>
-        <div class="flex items-center justify-between flex-wrap gap-2" style="border-top:1px solid var(--line);margin-top:16px;padding:13px 6px 0">
-          <span class="jp" style="font-size:10.5px;letter-spacing:.18em;font-weight:500;color:#A29A8C">SPEC / GROWTH ENGINE MK-II</span>
-          <span class="jp" style="font-size:10.5px;letter-spacing:.18em;font-weight:500;color:var(--shu-deep)">CAL. 07-2026</span>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ================= TICKER ================= -->
-<div class="ticker" aria-hidden="true">
-  <div class="ticker-track">
-    <span>PIPELINE&nbsp;<b>+214%</b>&nbsp;&nbsp;·&nbsp;&nbsp;COST PER LEAD&nbsp;<b>−38%</b>&nbsp;&nbsp;·&nbsp;&nbsp;QUALIFIED MEETINGS&nbsp;<b>×3.1</b>&nbsp;&nbsp;·&nbsp;&nbsp;AD WASTE&nbsp;<b>−52%</b>&nbsp;&nbsp;·&nbsp;&nbsp;FIRST FOLLOW-UP&nbsp;<b>&lt;60S</b>&nbsp;&nbsp;·&nbsp;&nbsp;SHOW-UP RATE&nbsp;<b>87%</b>&nbsp;&nbsp;·&nbsp;&nbsp;</span>
-    <span>PIPELINE&nbsp;<b>+214%</b>&nbsp;&nbsp;·&nbsp;&nbsp;COST PER LEAD&nbsp;<b>−38%</b>&nbsp;&nbsp;·&nbsp;&nbsp;QUALIFIED MEETINGS&nbsp;<b>×3.1</b>&nbsp;&nbsp;·&nbsp;&nbsp;AD WASTE&nbsp;<b>−52%</b>&nbsp;&nbsp;·&nbsp;&nbsp;FIRST FOLLOW-UP&nbsp;<b>&lt;60S</b>&nbsp;&nbsp;·&nbsp;&nbsp;SHOW-UP RATE&nbsp;<b>87%</b>&nbsp;&nbsp;·&nbsp;&nbsp;</span>
-  </div>
-</div>
-
-<!-- ================= THE ENGINE ================= -->
-<section id="engine" style="background:var(--washi);padding-top:clamp(64px,10vw,112px);padding-bottom:clamp(60px,9vw,104px)">
-  <div class="container-site">
-    <p class="reveal eyebrow text-center">仕組み — THE ENGINE</p>
-    <h2 class="display reveal text-center" style="font-size:clamp(32px,6vw,50px);margin-top:16px">The machine we build.</h2>
-    <p class="lead reveal text-center mx-auto" style="max-width:620px;margin-top:20px">
-      Complete growth systems shipped for clients — and the specialist agents bolted inside each one. Every part earns its place or gets removed.
-    </p>
-
-    <div class="reveal flex items-center gap-6" style="margin-top:clamp(48px,7vw,76px)">
-      <span class="eyebrow" style="font-size:11px">OPERATING SYSTEMS</span>
-      <span class="hairline"></span>
-      <span class="eyebrow-dim hidden sm:block">SHIPPED FOR CLIENTS</span>
-    </div>
-    <div id="os-grid" class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-7 gap-3" style="margin-top:30px"></div>
-
-    <div class="reveal flex items-center gap-6" style="margin-top:clamp(52px,8vw,80px)">
-      <span class="eyebrow" style="font-size:11px">AGENTS</span>
-      <span class="hairline"></span>
-      <span class="eyebrow-dim hidden sm:block">SPECIALISTS IN THE CREW</span>
-    </div>
-    <div id="agent-grid" class="grid grid-cols-3 sm:grid-cols-5 lg:grid-cols-9 gap-2.5" style="margin-top:30px"></div>
-  </div>
-</section>
-
-<!-- ================= METHOD ================= -->
-<section id="method" style="background:var(--washi2);padding-top:clamp(60px,9.5vw,108px);padding-bottom:clamp(64px,10vw,128px);border-top:1px solid var(--line)">
-  <div class="container-site">
-    <p class="reveal eyebrow text-center">型 — THE METHOD</p>
-    <h2 class="display reveal text-center" style="font-size:clamp(32px,6vw,50px);margin-top:16px">How it runs.</h2>
-    <p class="lead reveal text-center mx-auto" style="max-width:590px;margin-top:20px">
-      Four strokes, one cycle — from market map to closed deal, your AI crew drives the whole pipeline while your people drive the business.
-    </p>
-
-    <div class="grid grid-cols-1 md:grid-cols-4 gap-y-12 reveal" style="margin-top:clamp(48px,8vw,90px);overflow:hidden">
-      <div class="text-center px-4">
-        <div class="step-cell"><span class="step-num">一</span></div>
-        <h3 style="font-size:20px;font-weight:700;color:var(--sumi);margin-top:24px">Chart the market</h3>
-        <p style="font-size:15px;line-height:1.75;margin-top:12px;max-width:300px;margin-left:auto;margin-right:auto">The Strategy Agent maps your buyers, competitors, and price bands into a growth plan with numbers attached — not vibes.</p>
-      </div>
-      <div class="text-center px-4">
-        <div class="step-cell"><span class="step-num">二</span></div>
-        <h3 style="font-size:20px;font-weight:700;color:var(--sumi);margin-top:24px">Manufacture creative</h3>
-        <p style="font-size:15px;line-height:1.75;margin-top:12px;max-width:300px;margin-left:auto;margin-right:auto">On-brand ads, emails, and landing pages produced at machine pace — no agency retainer, no three-week revision loops.</p>
-      </div>
-      <div class="text-center px-4">
-        <div class="step-cell"><span class="step-num">三</span></div>
-        <h3 style="font-size:20px;font-weight:700;color:var(--sumi);margin-top:24px">Distribute with force</h3>
-        <p style="font-size:15px;line-height:1.75;margin-top:12px;max-width:300px;margin-left:auto;margin-right:auto">Campaigns launch and self-optimize across paid, social, and email — budget flows to whatever is actually converting.</p>
-      </div>
-      <div class="text-center px-4">
-        <div class="step-cell"><span class="step-num">四</span></div>
-        <h3 style="font-size:20px;font-weight:700;color:var(--sumi);margin-top:24px">Convert the ready</h3>
-        <p style="font-size:15px;line-height:1.75;margin-top:12px;max-width:300px;margin-left:auto;margin-right:auto">Every inbound lead is scored, nurtured, and booked in under a minute — your closers only ever talk to buyers.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ================= INDUSTRIES ================= -->
-<section id="industries" style="background:var(--washi);padding-top:clamp(60px,9.5vw,108px)">
-  <div class="container-site">
-    <p class="reveal eyebrow text-center">業界 — INDUSTRIES</p>
-    <h2 class="display reveal text-center" style="font-size:clamp(32px,6vw,50px);margin-top:16px">Built for heavy decisions.</h2>
-    <p class="lead reveal text-center mx-auto" style="max-width:600px;margin-top:20px">
-      Generic marketing tools are tuned for $40 t-shirts. Saku AI is purpose-built for six-figure deals with long cycles and serious buyers.
-    </p>
-    <div class="reveal flex justify-center" style="margin-top:clamp(34px,5vw,50px)">
-      <a href="#book" class="btn btn-shu inline-flex items-center justify-center" style="padding:16px 34px;font-size:15px">Book a demo</a>
-    </div>
-  </div>
-
-  <div class="container-site grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5" style="margin-top:clamp(44px,7vw,68px)">
-    <figure class="ind-card relative overflow-hidden reveal" style="height:clamp(340px,52vw,440px);margin:0;background:var(--dark);border-radius:14px">
-      <span class="tategaki ghost-k absolute" aria-hidden="true" style="right:24px;top:36px;font-size:56px;font-weight:700">不動産</span>
-      <div class="absolute inset-0" style="background:linear-gradient(to top, rgba(20,18,15,.75) 0%, rgba(20,18,15,0) 45%)"></div>
-      <span class="absolute jp" style="top:24px;left:24px;font-size:11px;letter-spacing:.24em;color:#8FBFA4;font-weight:500;color:#D98A66">IND / 01</span>
-      <figcaption class="absolute display" style="bottom:48px;left:24px;font-size:24px;font-weight:700;color:var(--washi)">Real Estate</figcaption>
-      <span class="absolute jp" style="bottom:24px;left:24px;color:#9A938A;font-size:10.5px;letter-spacing:.14em">AVG DEAL $480K</span>
-    </figure>
-    <figure class="ind-card relative overflow-hidden reveal" style="height:clamp(340px,52vw,440px);margin:0;background:var(--dark);border-radius:14px">
-      <span class="tategaki ghost-k absolute" aria-hidden="true" style="right:24px;top:36px;font-size:56px;font-weight:700">建設</span>
-      <div class="absolute inset-0" style="background:linear-gradient(to top, rgba(20,18,15,.75) 0%, rgba(20,18,15,0) 45%)"></div>
-      <span class="absolute jp" style="top:24px;left:24px;font-size:11px;letter-spacing:.24em;color:#D98A66;font-weight:500">IND / 02</span>
-      <figcaption class="absolute display" style="bottom:48px;left:24px;font-size:24px;font-weight:700;color:var(--washi)">Construction</figcaption>
-      <span class="absolute jp" style="bottom:24px;left:24px;color:#9A938A;font-size:10.5px;letter-spacing:.14em">BID-DRIVEN</span>
-    </figure>
-    <figure class="ind-card relative overflow-hidden reveal" style="height:clamp(340px,52vw,440px);margin:0;background:var(--dark);border-radius:14px">
-      <span class="tategaki ghost-k absolute" aria-hidden="true" style="right:24px;top:36px;font-size:56px;font-weight:700">産業機械</span>
-      <div class="absolute inset-0" style="background:linear-gradient(to top, rgba(20,18,15,.75) 0%, rgba(20,18,15,0) 45%)"></div>
-      <span class="absolute jp" style="top:24px;left:24px;font-size:11px;letter-spacing:.24em;color:#D98A66;font-weight:500">IND / 03</span>
-      <figcaption class="absolute display" style="bottom:48px;left:24px;font-size:24px;font-weight:700;color:var(--washi)">Industrial Equipment</figcaption>
-      <span class="absolute jp" style="bottom:24px;left:24px;color:#9A938A;font-size:10.5px;letter-spacing:.14em">LONG CYCLE</span>
-    </figure>
-    <figure class="ind-card relative overflow-hidden reveal" style="height:clamp(340px,52vw,440px);margin:0;background:var(--dark);border-radius:14px">
-      <span class="tategaki ghost-k absolute" aria-hidden="true" style="right:24px;top:36px;font-size:56px;font-weight:700">物流</span>
-      <div class="absolute inset-0" style="background:linear-gradient(to top, rgba(20,18,15,.75) 0%, rgba(20,18,15,0) 45%)"></div>
-      <span class="absolute jp" style="top:24px;left:24px;font-size:11px;letter-spacing:.24em;color:#D98A66;font-weight:500">IND / 04</span>
-      <figcaption class="absolute display" style="bottom:48px;left:24px;font-size:24px;font-weight:700;color:var(--washi)">Logistics</figcaption>
-      <span class="absolute jp" style="bottom:24px;left:24px;color:#9A938A;font-size:10.5px;letter-spacing:.14em">CONTRACT LTV</span>
-    </figure>
-  </div>
-</section>
-
-<!-- ================= PROOF ================= -->
-<section id="proof" style="background:var(--washi);padding-top:clamp(70px,11vw,128px);padding-bottom:clamp(64px,10vw,118px)">
-  <div class="container-site">
-    <p class="reveal eyebrow text-center">実績 — PROOF</p>
-    <h2 class="display reveal text-center" style="font-size:clamp(32px,6vw,50px);margin-top:16px">Readings from the field.</h2>
-    <p class="lead reveal text-center mx-auto" style="max-width:560px;margin-top:20px">
-      Owners and sales chiefs who swapped guesswork for an engine — and read the gauges after.
-    </p>
-
-    <div class="grid grid-cols-1 md:grid-cols-3 gap-7 items-start reveal" style="margin-top:clamp(44px,7vw,70px)">
-      <article class="quote-card">
-        <span class="eyebrow" style="font-size:10.5px">MARKETING HOURS</span>
-        <p style="font-size:15.5px;line-height:1.85;margin-top:18px;color:#4C4840">「We put twenty hours a week into marketing and couldn't tell you what worked. Now the pipeline fills itself and the reports read like an instrument panel.」</p>
-        <p class="display" style="font-size:15.5px;font-weight:700;margin-top:22px">Marcus C.</p>
-        <p style="font-size:13.5px;color:#A29A8C;margin-top:4px">Owner · Design-build firm</p>
-      </article>
-      <article class="quote-card">
-        <span class="eyebrow" style="font-size:10.5px">SALES FLOOR</span>
-        <p style="font-size:15.5px;line-height:1.85;margin-top:18px;color:#4C4840">「My reps used to chase every inquiry, tire-kickers included. Now the only calls on their calendar are people who already passed the qualification gate.」</p>
-        <p class="display" style="font-size:15.5px;font-weight:700;margin-top:22px">Sarah O.</p>
-        <p style="font-size:13.5px;color:#A29A8C;margin-top:4px">VP Sales · Equipment distributor</p>
-      </article>
-      <article class="quote-card">
-        <span class="eyebrow" style="font-size:10.5px">CREATIVE OUTPUT</span>
-        <p style="font-size:15.5px;line-height:1.85;margin-top:18px;color:#4C4840">「The creative volume is unfair. On-brand campaigns for three property launches in the time our old agency needed for one kickoff meeting.」</p>
-        <p class="display" style="font-size:15.5px;font-weight:700;margin-top:22px">David R.</p>
-        <p style="font-size:13.5px;color:#A29A8C;margin-top:4px">Managing partner · Developer</p>
-      </article>
-    </div>
-  </div>
-</section>
-
-<!-- ================= WORKSHOP TEASER ================= -->
-<section class="relative overflow-hidden" style="background:var(--washi2);padding-top:clamp(60px,9.5vw,108px);padding-bottom:clamp(64px,10vw,120px);border-top:1px solid var(--line)">
-  <svg class="absolute hidden lg:block" style="right:30px;top:40px;opacity:.6" width="300" height="300" viewBox="0 0 300 300" fill="none" aria-hidden="true">
-    <circle cx="150" cy="150" r="120" stroke="#D8CFBE" stroke-width="1.5"/>
-    <circle cx="150" cy="150" r="86" stroke="#D8CFBE" stroke-width="1" opacity=".7"/>
-    <circle cx="236" cy="66" r="7" fill="#BF5B38"/>
-  </svg>
-
-  <div class="container-site relative">
-    <div style="max-width:660px">
-      <p class="eyebrow-dim reveal">研修 — THE WORKSHOP</p>
-      <h2 class="display reveal" style="font-size:clamp(34px,6.4vw,54px);line-height:1.14;margin-top:16px">
-        Not sure where to start?<br><span style="color:#A29A8C">Start in one room.</span>
-      </h2>
-      <p class="lead reveal" style="max-width:520px;margin-top:26px">
-        The AI Enabling Workshop: a private, hands-on half-day built around your company. You leave with a ranked opportunity map and a live demo on your real problem — normally $500, currently free for a small founding group.
-      </p>
-      <a href="workshop.html" class="btn btn-sumi reveal inline-flex items-center gap-3" style="margin-top:34px;padding:15px 30px;font-size:14.5px">
-        Explore the workshop
-        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 12h16M13 5l7 7-7 7"/></svg>
-      </a>
-    </div>
-  </div>
-</section>
-
-<!-- ================= BOOK ================= -->
-<section id="book" class="relative overflow-hidden" style="background:var(--dark);padding-top:clamp(64px,10vw,110px);padding-bottom:clamp(68px,10vw,116px)">
-  <svg class="absolute" style="left:50%;top:50%;transform:translate(-50%,-50%);opacity:.08" width="560" height="560" viewBox="0 0 560 560" fill="none" aria-hidden="true">
-    <circle cx="280" cy="280" r="240" stroke="#F7F2EA" stroke-width="1.5"/>
-  </svg>
-  <div class="container-site relative z-10 grid grid-cols-1 lg:grid-cols-[1fr_.95fr] items-center" style="gap:clamp(40px,6vw,72px)">
-    <div>
-      <p class="reveal eyebrow" style="color:#D98A66">始める — BEGIN</p>
-      <h2 class="display reveal" style="font-size:clamp(34px,6.4vw,54px);line-height:1.14;color:var(--washi);margin-top:16px">
-        Ready to shift <span style="color:#8FBFA4">gears?</span>
-      </h2>
-      <p class="lead reveal" style="max-width:480px;margin-top:22px;color:#A8A093">
-        Tell us a little about your business and we'll reply within one business day to set up a 30-minute call. No commitment.
-      </p>
-      <p class="reveal" style="margin-top:26px;font-size:14.5px;color:#8D857A">
-        Prefer email? Write us directly:<br>
-        <a href="mailto:andresbravocardozo@gmail.com" class="footer-link" style="display:inline;color:#D98A66;font-size:15px;margin:0">andresbravocardozo@gmail.com</a>
-      </p>
-    </div>
-
-    <form class="reveal" action="https://formsubmit.co/andresbravocardozo@gmail.com" method="POST"
-      style="background:var(--card);border:1px solid var(--line);border-radius:14px;padding:clamp(24px,4vw,36px)">
-      <input type="hidden" name="_subject" value="New demo request — Saku AI">
-      <input type="hidden" name="_template" value="table">
-      <input type="hidden" name="_captcha" value="false">
-      <input type="hidden" name="_next" value="https://andcard10.github.io/thanks.html">
-      <input type="hidden" name="page" value="landing">
-      <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off">
-
-      <div style="margin-bottom:18px">
-        <label class="flabel" for="f-name">Name *</label>
-        <input class="field" id="f-name" type="text" name="name" placeholder="Your name" required>
-      </div>
-      <div style="margin-bottom:18px">
-        <label class="flabel" for="f-company">Company</label>
-        <input class="field" id="f-company" type="text" name="company" placeholder="Company / industry">
-      </div>
-      <div style="margin-bottom:18px">
-        <label class="flabel" for="f-email">Email *</label>
-        <input class="field" id="f-email" type="email" name="email" placeholder="you@company.com" required>
-      </div>
-      <div style="margin-bottom:22px">
-        <label class="flabel" for="f-msg">What would you like to grow?</label>
-        <textarea class="field" id="f-msg" name="message" rows="3" placeholder="A sentence or two is plenty."></textarea>
-      </div>
-      <button type="submit" class="btn btn-shu" style="width:100%;padding:16px;font-size:15px;border:none;cursor:pointer">Request a demo call</button>
-      <p class="jp" style="font-size:10.5px;color:#A29A8C;margin-top:14px;letter-spacing:.14em;text-align:center">30-MINUTE CALL · NO COMMITMENT · USD PRICING</p>
-    </form>
-  </div>
-</section>
-
-<!-- ================= FOOTER ================= -->
-<footer style="background:#1C1B18">
-  <div class="container-site" style="padding-top:clamp(56px,8vw,90px)">
-    <div class="grid grid-cols-1 md:grid-cols-[1.5fr_1fr_1fr_1fr] gap-10">
-      <div>
-        <div class="flex items-baseline gap-3">
-          <span class="jp" style="font-size:16px;font-weight:700;letter-spacing:.42em;color:var(--shu)">SAKU</span>
-          <span class="jp" style="font-size:11px;font-weight:500;letter-spacing:.3em;color:var(--washi)">AI</span>
-        </div>
-        <p style="font-size:14px;line-height:1.8;color:#8D857A;max-width:270px;margin-top:18px">An AI growth team for high-ticket industries. Strategy, creative, distribution, and lead intelligence — engineered as one machine.</p>
-        <a href="mailto:andresbravocardozo@gmail.com" class="footer-link" style="margin-top:20px;color:#D98A66">andresbravocardozo@gmail.com</a>
-      </div>
-      <div>
-        <p class="eyebrow" style="font-size:11px;margin-bottom:24px;color:#D98A66">仕組み — ENGINE</p>
-        <a href="#engine" class="footer-link">Operating systems</a>
-        <a href="#engine" class="footer-link">Agents</a>
-        <a href="#method" class="footer-link">Method</a>
-      </div>
-      <div>
-        <p class="eyebrow" style="font-size:11px;margin-bottom:24px;color:#D98A66">会社 — COMPANY</p>
-        <a href="#industries" class="footer-link">Industries</a>
-        <a href="pricing.html" class="footer-link">Pricing</a>
-        <a href="workshop.html" class="footer-link">Workshop</a>
-        <a href="#book" class="footer-link">Book a demo</a>
-      </div>
-      <div>
-        <p class="eyebrow" style="font-size:11px;margin-bottom:24px;color:#D98A66">法務 — LEGAL</p>
-        <a href="#" class="footer-link">Privacy Policy</a>
-        <a href="#" class="footer-link">Terms of Service</a>
-      </div>
-    </div>
-
-    <div aria-hidden="true" style="overflow:hidden;height:clamp(64px,15vw,140px);margin-top:clamp(28px,5vw,44px)">
-      <p class="jp text-center" style="font-size:clamp(96px,23vw,220px);font-weight:700;letter-spacing:.18em;color:rgba(247,242,234,.045);line-height:1;margin:14px 0 0">SAKU</p>
-    </div>
-
-    <div class="flex flex-col md:flex-row items-center justify-between gap-4" style="border-top:1px solid rgba(247,242,234,.09);padding:24px 0 28px">
-      <p class="jp" style="font-size:12px;color:#8D857A;letter-spacing:.12em">© 2026 SAKU AI. ALL RIGHTS RESERVED.</p>
-      <div class="flex items-center gap-8">
-        <a href="#" class="footer-link" style="margin:0;font-size:13.5px">Privacy</a>
-        <a href="#" class="footer-link" style="margin:0;font-size:13.5px">Terms</a>
-        <a href="#" class="footer-link flex items-center gap-2" style="margin:0;font-size:13.5px;color:#D98A66">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3a14 14 0 010 18M12 3a14 14 0 000 18"/></svg>
-          Español
-        </a>
-      </div>
-    </div>
-  </div>
+  <div class="wrap baseline"><small>© 2026 SAKU AI</small><a href="#main">Back to top ↑</a></div>
 </footer>
-
-<script>
-/* ---------- icon library ---------- */
-const I = (inner) => `<svg width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">${inner}</svg>`;
-const icons = {
-  target:    I('<circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.4" fill="currentColor" stroke="none"/>'),
-  lab:       I('<path d="M10 3v6L4.5 18a2 2 0 001.8 3h11.4a2 2 0 001.8-3L14 9V3"/><path d="M8 3h8"/>'),
-  grid:      I('<path d="M12 3L4 13h6l-1 8 9-11h-6l1-7z"/>'),
-  radar:     I('<circle cx="12" cy="12" r="9"/><path d="M12 12L18 6M12 3v2M21 12h-2M12 21v-2M3 12h2"/>'),
-  desk:      I('<rect x="3" y="4" width="18" height="12" rx="1"/><path d="M3 9h18M9 20h6M12 16v4"/>'),
-  brand:     I('<rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><rect x="14" y="14" width="6" height="6" rx="1"/>'),
-  exec:      I('<rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="14" width="6" height="6" rx="1"/><path d="M10 7h5a2 2 0 012 2v5"/>'),
-  strat:     I('<path d="M4 20V8M4 12h8M12 20V4M12 8h8M20 20V12"/>'),
-  copy:      I('<path d="M12 19l7-7-3-3-7 7-1.5 4.5L12 19z"/><path d="M14 8l-9 9"/>'),
-  art:       I('<circle cx="12" cy="12" r="9"/><circle cx="9" cy="10" r="1.2" fill="currentColor" stroke="none"/><circle cx="14.5" cy="8.5" r="1.2" fill="currentColor" stroke="none"/><path d="M12 21c0-4 9-3 9-9"/>'),
-  video:     I('<rect x="3" y="6" width="13" height="12" rx="2"/><path d="M16 10l5-3v10l-5-3v-4z"/>'),
-  buyer:     I('<path d="M3 11l14-5v12L3 13v-2z"/><path d="M7 13.5V17a2 2 0 002 2h1a2 2 0 002-2v-2"/>'),
-  seo:       I('<circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/>'),
-  email:     I('<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 7l9 6 9-6"/>'),
-  sched:     I('<rect x="3" y="5" width="18" height="15" rx="2"/><path d="M8 3v4M16 3v4M3 10h18"/>'),
-  pub:       I('<path d="M21 3L3 10.5l6.5 2.5L12 19.5 21 3z"/><path d="M9.5 13L21 3"/>'),
-  inbox:     I('<rect x="3" y="5" width="18" height="14" rx="2"/><path d="M3 13h5l1.5 2h5L16 13h5"/>'),
-  score:     I('<path d="M4 14a8 8 0 1116 0"/><path d="M12 14l4-4"/><path d="M4 19h16"/>'),
-  qualify:   I('<path d="M4 5h16v11H9l-5 4V5z"/><path d="M8 9h8M8 12h5"/>'),
-  enrich:    I('<circle cx="12" cy="12" r="3"/><path d="M12 2v4M12 18v4M2 12h4M18 12h4M5 5l2.8 2.8M16.2 16.2L19 19M19 5l-2.8 2.8M7.8 16.2L5 19"/>'),
-  follow:    I('<path d="M17 2l4 4-4 4"/><path d="M3 11V9a4 4 0 014-4h14M7 22l-4-4 4-4"/><path d="M21 13v2a4 4 0 01-4 4H3"/>'),
-  book:      I('<rect x="3" y="5" width="18" height="15" rx="2"/><path d="M8 3v4M16 3v4M3 10h18M9 15l2 2 4-4"/>'),
-  crm:       I('<path d="M20 12a8 8 0 10-2.3 5.6M20 12v5m0-5h-5"/>'),
-  audit:     I('<path d="M12 3l7 3v5c0 4.5-3 8.4-7 10-4-1.6-7-5.5-7-10V6l7-3z"/><path d="M9 12l2 2 4-4"/>'),
-  budget:    I('<rect x="5" y="3" width="14" height="18" rx="2"/><path d="M12 7v10M14.5 9c-.5-1-1.4-1.5-2.5-1.5s-2.5.6-2.5 2 1.2 1.8 2.5 2 2.5.6 2.5 2-1.4 2-2.5 2-2-.5-2.5-1.5"/>'),
-  ab:        I('<path d="M8 3v18M16 3v18"/><rect x="3" y="7" width="10" height="4" rx="1"/><rect x="11" y="14" width="10" height="4" rx="1"/>'),
-  landing:   I('<rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M7 13h6M7 16h9"/>'),
-  analytics: I('<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 16v-4M12 16V8M16 16v-6"/>'),
-  attrib:    I('<circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="12" cy="18" r="2.5"/><path d="M7.8 7.8L10.5 16M16.2 7.8L13.5 16M8.5 6h7"/>'),
-  report:    I('<path d="M5 4h14v13l-4 3H5V4z"/><path d="M9 9h6M9 12h4"/>'),
-  voiceA:    I('<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0014 0M12 18v3"/>'),
-  chatC:     I('<path d="M21 12a8 8 0 01-8 8c-1.5 0-3-.4-4.2-1.1L4 20l1.1-4.8A8 8 0 1121 12z"/>'),
-  retain:    I('<path d="M12 21s-7-4.5-9-9a5 5 0 019-3 5 5 0 019 3c-2 4.5-9 9-9 9z"/>'),
-  dayclose:  I('<path d="M2 13l4 4L14 9M10 13l4 4 8-8"/>'),
-};
-
-const osTiles = [
-  ['target','Demand OS'],['lab','Creative Lab'],['grid','Distribution'],['radar','Lead Intel'],
-  ['desk','Sales Desk'],['brand','Brand OS'],['exec','Exec Ops'],
-];
-const agentTiles = [
-  ['strat','Strategist'],['copy','Copywriter'],['art','Art Director'],['video','Video Cutter'],['buyer','Media Buyer'],['seo','SEO Scout'],['email','Email Smith'],['sched','Scheduler'],['pub','Publisher'],
-  ['inbox','Inbox Triage'],['score','Lead Scorer'],['qualify','Qualifier'],['enrich','Enricher'],['follow','Follow-up'],['book','Booker'],['crm','CRM Sync'],['audit','Ad Auditor'],['budget','Budget Guard'],
-  ['ab','A/B Runner'],['landing','Page Builder'],['analytics','Analytics'],['attrib','Attribution'],['report','Reporter'],['voiceA','Voice Agent'],['chatC','Concierge'],['retain','Retention'],['dayclose','Day Close'],
-];
-
-function fillGrid(id, tiles, height){
-  const el = document.getElementById(id);
-  el.innerHTML = tiles.map(([icon,label]) =>
-    `<button class="tile reveal" style="height:${height}px" type="button">${icons[icon]}<span>${label}</span></button>`
-  ).join('');
-}
-fillGrid('os-grid', osTiles, 140);
-fillGrid('agent-grid', agentTiles, 112);
-
-/* ---------- mobile drawer ---------- */
-(function(){
-  const drawer = document.getElementById('mnav');
-  const openBtn = document.getElementById('mnav-open');
-  const closeBtn = document.getElementById('mnav-close');
-  const set = (open) => {
-    drawer.classList.toggle('open', open);
-    drawer.setAttribute('aria-hidden', String(!open));
-    openBtn.setAttribute('aria-expanded', String(open));
-    document.body.style.overflow = open ? 'hidden' : '';
-  };
-  openBtn.addEventListener('click', () => set(true));
-  closeBtn.addEventListener('click', () => set(false));
-  drawer.addEventListener('click', (e) => { if (e.target === drawer) set(false); });
-  drawer.querySelectorAll('a').forEach(a => a.addEventListener('click', () => set(false)));
-  window.addEventListener('keydown', (e) => { if (e.key === 'Escape') set(false); });
-})();
-
-/* ---------- gentle parallax ---------- */
-(function(){
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  const blush = document.getElementById('blush');
-  const ghost = document.getElementById('ghostk');
-  let ticking = false;
-  window.addEventListener('scroll', () => {
-    if (ticking) return;
-    ticking = true;
-    requestAnimationFrame(() => {
-      const y = window.scrollY;
-      if (blush) blush.style.transform = `translateY(${y * 0.14}px)`;
-      if (ghost) ghost.style.transform = `translateY(${y * -0.06}px)`;
-      ticking = false;
-    });
-  }, { passive: true });
-})();
-
-/* ---------- scroll reveal (screenshot-safe) ---------- */
-(function(){
-  if (!('IntersectionObserver' in window)) return;
-  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-  const io = new IntersectionObserver((entries) => {
-    entries.forEach(en => { if (en.isIntersecting) { en.target.classList.add('in'); io.unobserve(en.target); } });
-  }, { rootMargin: '0px 0px -8% 0px' });
-  window.addEventListener('scroll', function arm(){
-    window.removeEventListener('scroll', arm);
-    document.querySelectorAll('.reveal').forEach(e => {
-      if (e.getBoundingClientRect().top > window.innerHeight * 1.15) {
-        e.classList.add('pre');
-        io.observe(e);
-      }
-    });
-  }, { passive: true });
-})();
-</script>
-
-<!-- SAKU Concierge — the agent demo. Answers from the KB, books sessions. -->
-<script src="concierge.js" defer></script>
 </body>
 </html>
