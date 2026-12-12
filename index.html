@@ -15,7 +15,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="assets/saku.svg" type="image/svg+xml">
   <link rel="preload" href="assets/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles/saku.css?v=eleven1">
+  <link rel="stylesheet" href="styles/saku.css?v=agents1">
   <noscript><style>
     .demo-options, .sample, .menu-toggle, .watch[href="#industries"], .estimate { display: none }
     .nav-wrap { flex-wrap: wrap; padding-block: 12px }
@@ -24,8 +24,8 @@
   </style></noscript>
   <script src="saku.js" defer></script>
   <script src="reception.js" defer></script>
-  <script src="demo.js?v=eleven3" defer></script>
-  <script src="concierge.js" defer></script>
+  <script src="demo.js?v=eleven4" defer></script>
+  <script src="concierge.js?v=agents1" defer></script>
 </head>
 <body class="landing">
 <a class="skip" href="#main">Skip to content</a>
@@ -35,6 +35,7 @@
     <nav id="menu" aria-label="Main">
       <a href="#method">How it works</a>
       <a href="#industries">Live demo</a>
+      <a href="agents.html">AI Agents</a>
       <a href="pricing.html">Pricing</a>
       <a href="workshop.html">Workshop</a>
     </nav>
@@ -123,6 +124,7 @@
             <button type="button" id="mic">Mute</button>
             <button type="button" id="hangup">End</button>
           </div>
+          <button type="button" id="retry-mic" class="text-link" hidden>Reconnect microphone</button>
           <div id="call-note" role="status" hidden></div>
           <div class="replies" id="replies"></div>
           <form id="compose">
@@ -183,6 +185,7 @@
     <nav aria-label="Footer">
       <a href="#method">How it works</a>
       <a href="#industries">Live demo</a>
+      <a href="agents.html">AI Agents</a>
       <a href="pricing.html">Pricing</a>
       <a href="workshop.html">Workshop</a>
     </nav>

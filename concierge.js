@@ -69,8 +69,8 @@
       keys: ['engine', 'agents', 'how many agents', 'what agents', 'operating systems', 'os', 'crew',
              'whatsapp', 'google calendar', 'what is included', 'calendar', 'calendario',
              'motor', 'agentes', 'cuantos agentes', 'sistemas operativos', 'que incluye', 'la maquina'],
-      en: "The plan covers one business, WhatsApp and website chat, and up to 300 conversations a month. It includes calendar booking, a reminder the day before each appointment and a morning summary for your team.",
-      es: "El plan cubre un negocio, WhatsApp y el chat de tu web, con hasta 300 conversaciones al mes. Incluye reservas en el calendario, un recordatorio el día antes de cada cita y un resumen por la mañana.",
+      en: "Explore 27 specialist agents under AI Agents in the menu, from lead scoring to video editing and reporting. The booking plan covers one business, WhatsApp and website chat, up to 300 conversations a month, calendar booking, reminders and a morning summary.",
+      es: "En AI Agents del menú encontrarás 27 agentes especializados, desde calificación de leads hasta edición de vídeo e informes. El plan de reservas cubre un negocio, WhatsApp y el chat de tu web, hasta 300 conversaciones al mes, reservas, recordatorios y un resumen por la mañana.",
       chips: [
         { to: 'concierge', en: 'What are you, exactly?', es: '¿Qué eres exactamente?' },
         { to: 'method', en: 'How does it run?', es: '¿Cómo funciona?' }
