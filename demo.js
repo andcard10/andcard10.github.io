@@ -136,7 +136,12 @@
     const unsent = s.waiting;
     localOnly = true;
     const denied = /denied|permission|NotAllowed|microphone|NotFoundError/i.test(String(error));
-    stop(denied
+    if (/daily limit/i.test(String(error))) {
+      stop(L(
+        "Today’s live demo limit has been reached. Try again tomorrow or use practice chat below.",
+        "Se alcanzó el límite diario de la demo en vivo. Vuelve mañana o usa el chat de práctica aquí abajo."
+      ));
+    } else stop(denied
       ? L('Check your microphone permission. You can still use practice chat.', 'Revisa el permiso del micrófono. Puedes seguir en el chat de práctica.')
       : L('Live service unavailable. Practice chat is running in your browser.', 'Servicio en vivo no disponible. El chat de práctica funciona en tu navegador.'));
     if (unsent) localAnswer(unsent);
@@ -183,9 +188,9 @@
           business:agent.company,
           local_time:new Date().toLocaleString('en-US',{dateStyle:'full',timeStyle:'short'})
         },
-        onDisconnect: () => {
+        onDisconnect: details => {
           if (session !== s) return;
-          if (!s.greeted || s.waiting) unavailable(s);
+          if (!s.greeted || s.waiting) unavailable(s, details?.closeReason || details?.message);
           else stop(L('Session ended.','Sesión finalizada.'));
         },
         onError: error => unavailable(s,error),
