@@ -91,12 +91,12 @@
     },
     {
       id: 'industries',
-      keys: ['industries', 'industry', 'hotel', 'car dealership', 'concesionario', 'test drive', 'who is this for', 'is this for me', 'real estate', 'construction',
+      keys: ['padel', 'live chat', 'live call', 'aiko', 'industries', 'industry', 'hotel', 'car dealership', 'concesionario', 'test drive', 'who is this for', 'is this for me', 'real estate', 'construction',
              'industrial equipment', 'logistics', 'my business', 'do you work with', 'fit', 'b2b',
              'industrias', 'sector', 'para quien es', 'es para mi', 'inmobiliaria', 'construccion',
              'logistica', 'maquinaria', 'trabajais con'],
-      en: "SAKU fits businesses that already get inquiries and need to book appointments. Try a venue tour or a test drive on the homepage. Both are fictional examples.",
-      es: "SAKU está pensado para negocios que ya reciben consultas y necesitan agendar citas. En la página de inicio puedes probar la visita a un salón de eventos o una prueba de manejo. Ambos son ejemplos ficticios.",
+      en: "SAKU fits businesses that already get inquiries and need to book appointments. Try a voice call or chat with Aiko on the homepage. You can visit a sample padel club, hotel or car dealership. Bookings are for practice.",
+      es: "SAKU está pensado para negocios que ya reciben consultas y necesitan agendar citas. En la página de inicio puedes llamar o escribir a Aiko. Prueba una reserva ficticia en un club de pádel, un hotel o un concesionario.",
       chips: [
         { book: true },
         { to: 'proof', en: 'What results?', es: '¿Qué resultados?' }

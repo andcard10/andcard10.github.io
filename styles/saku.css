@@ -122,42 +122,138 @@ nav a { padding-block: 12px }
 .steps .red { stroke: var(--red) }
 .steps p { max-width: 34ch }
 
-/* Booking walkthrough */
-.example, .agenda, .estimate { background: var(--tint) }
-.choices, .replies { display: flex; flex-wrap: wrap; gap: 9px }
-.choices { margin: 26px 0 20px }
-.choices button, .replies button {
-  min-height: 42px;
-  padding: 8px 17px;
-  border-radius: 32px;
-  border: 1px solid #a6a39b;
-  font-size: 15px;
-  font-weight: 580;
-  transition: background-color .2s, color .2s;
+/* Visitor-operated receptionist */
+#interrupt { border-bottom: 1px solid; font-size: 14px; margin-block: 9px; color: var(--deep-red) }
+#desk[data-audio] .replies:not(:has(a)) { display: none }
+#desk[data-audio] #compose { margin-top: 12px }
+@media (max-width: 1240px) {
+  .desk-visible #sk-root:not(.sk-on) { visibility: hidden }
 }
-.choices [aria-pressed="true"] { background: var(--ink); color: white; border-color: var(--ink) }
-.choices button:hover { border-color: var(--ink) }
-.hint, .lead-form > small { font-size: 14px; max-width: 42ch; color: #606059 }
-.sample { border-radius: 22px; background: #fffefa; box-shadow: 0 12px 50px #3929150d; border: 1px solid var(--rule); overflow: hidden }
-.sample-bar { display: flex; gap: 10px; align-items: center; padding: 20px 6%; border-bottom: 1px solid var(--rule) }
-.sample-bar span { margin-left: auto; color: var(--text); font-size: 14px }
-.thread { padding: 28px 6% 12px; min-height: 346px }
+.example, .agenda, .estimate { background: var(--tint) }
+.hint, .lead-form > small { font-size: 14px; max-width: 49ch; color: #606059 }
+.demo-options { max-width: 410px; margin-top: 30px }
+.demo-options label { font-size: 14px; font-weight: 650 }
+.demo-select { position: relative; margin: 7px 0 15px }
+.demo-select select {
+  display: block;
+  width: 100%;
+  appearance: none;
+  color: var(--ink);
+  background: var(--paper);
+  border: 1px solid #bcb8af;
+  border-radius: 9px;
+  padding: 13px 42px 13px 16px;
+  font: inherit;
+  font-weight: 550;
+  cursor: pointer;
+}
+.demo-select svg { pointer-events: none; position: absolute; right: 16px; top: 50%; transform: translateY(-50%) }
+.demo-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 12px }
+.demo-actions .btn { padding: 0 12px; min-height: 50px }
+.demo-options p { margin-top: 18px; font-size: 13px; line-height: 1.55 }
+.example .two > * { min-width: 0 }
+.sample {
+  background: #fffefa;
+  border: 1px solid var(--rule);
+  overflow: hidden;
+  border-radius: 22px;
+  box-shadow: 0 16px 45px #3929150e;
+  scroll-margin-block: 18px;
+  --edge: clamp(18px, 2vw, 32px);
+}
+.desk-head { display: flex; align-items: center; gap: 14px; padding: 20px var(--edge); border-bottom: 1px solid var(--rule) }
+.desk-name { display: grid; flex: 1; line-height: 1.3 }
+.desk-name strong { font-size: 19px; letter-spacing: -.025em }
+.desk-name span { font-size: 14px; color: var(--text) }
+.desk-language { background: var(--tint); border-radius: 22px; padding: 3px; display: flex }
+.desk-language button { border-radius: 22px; font-size: 12px; width: 36px; height: 30px; font-weight: 670 }
+.desk-language button[aria-pressed=true] { background: var(--ink); color: white }
+#restart { display: grid; place-items: center; color: var(--text); width: 32px; height: 36px }
+#restart:hover { color: var(--red) }
+.thread {
+  height: clamp(202px, 29vh, 300px);
+  padding: 22px var(--edge);
+  overflow-y: auto;
+  scrollbar-width: thin;
+  overscroll-behavior: contain;
+}
+.thread:focus-visible { outline-offset: -3px }
 .thread p {
   font-size: 16px;
   width: fit-content;
-  max-width: 84%;
+  max-width: 88%;
+  overflow-wrap: anywhere;
   color: var(--ink);
-  line-height: 1.45;
-  padding: 11px 16px;
+  line-height: 1.48;
+  padding: 13px 17px;
   background: var(--tint);
   border-radius: 16px 16px 16px 4px;
   margin-top: 0;
 }
 .thread p + p { margin-top: 12px }
 .thread .visitor { margin-left: auto; background: var(--ink); color: white; border-radius: 16px 16px 4px 16px }
-.replies { padding: 10px 6% 28px }
-.replies button { color: var(--deep-red); border-color: #d69b8d; font-size: 14px; padding-inline: 14px }
+.thread .confirmed { background: #e8f1e5; color: #24532d }
+.desk-tools { padding: 0 var(--edge) var(--edge) }
+.replies { display: flex; flex-wrap: wrap; gap: 7px; margin-block: 10px 17px }
+.replies button {
+  border: 1px solid #dcaa9e;
+  border-radius: 22px;
+  color: var(--deep-red);
+  font-size: 14px;
+  line-height: 1.3;
+  padding: 9px 13px;
+  font-weight: 540;
+}
+.replies .text-link { margin: 0 }
 .replies button:hover { color: white; background: var(--red); border-color: var(--red) }
+#compose { display: flex; align-items: center; padding: 7px; border: 1px solid #bebbb4; border-radius: 28px; background: white }
+#compose:focus-within { outline: 2px solid var(--red); outline-offset: 2px }
+#draft { min-width: 0; flex: 1; border: 0; background: none; padding: 5px 12px; outline: 0; font-size: 16px }
+#speak-send { border-radius: 50%; color: white; background: var(--red); width: 38px; height: 38px; display: grid; place-items: center }
+#speak-send:hover, #hangup:hover { background: var(--deep-red) }
+#call-note, #listening { font-size: 14px; color: var(--text); line-height: 1.4; padding-block: 6px; overflow-wrap: anywhere }
+#call-note { border-left: 2px solid var(--red); padding-left: 12px; margin-block: 12px }
+#call-bar { background: var(--ink); color: white; padding: 10px 12px; border-radius: 13px; display: flex; align-items: center; gap: 9px; flex-wrap: wrap; font-size: 14px }
+#call-state { flex: 1; white-space: nowrap }
+#elapsed { font-variant-numeric: tabular-nums; font-size: 13px }
+#call-bar button { font-size: 13px; font-weight: 650; border: 1px solid #aaa7; border-radius: 19px; padding: 7px 13px }
+#hangup { background: var(--red); border-color: var(--red) }
+#mic[aria-pressed=true] { color: var(--ink); background: var(--paper) }
+.audio-bars { display: flex; gap: 3px; align-items: center; height: 25px; padding-inline: 3px }
+.audio-bars i { width: 3px; height: 6px; background: #fc765f; border-radius: 3px }
+[data-audio=speaking] .audio-bars i, [data-audio=listening] .audio-bars i { animation: voice .65s ease-in-out infinite alternate }
+[data-audio=listening] .audio-bars i { background: #a6d8ac }
+.audio-bars i:nth-child(2n) { animation-delay: -.3s !important }
+.audio-bars i:nth-child(3) { animation-delay: -.65s !important }
+@keyframes voice { to { height: 21px } }
+@media (max-width: 960px) {
+  .desk-head { gap: 9px }
+  .demo-actions .btn { font-size: 15px; gap: 8px }
+}
+@media (max-width: 760px) {
+  .example.pad { padding-block: 50px 70px }
+  .example .two { gap: 25px }
+  .demo-options { margin-top: 18px; max-width: none }
+  .demo-options p { margin-top: 12px }
+}
+@media (max-width: 470px) {
+  .sample { --edge: 14px }
+  .desk-head { padding-block: 15px; gap: 7px }
+  .desk-mark { width: 28px; height: 28px }
+  .desk-name span { font-size: 12px }
+  .desk-name strong { font-size: 16px }
+  .replies button { padding: 8px 10px; font-size: 13px }
+  #call-bar { gap: 7px; font-size: 13px }
+  #call-bar button { padding: 7px 10px }
+  .demo-actions .btn { gap: 6px; font-size: 14px }
+  .desk-language button { width: 32px }
+  #elapsed { display: none }
+}
+@media (max-width: 360px) {
+  .desk-mark, .audio-bars { display: none }
+  .demo-actions .btn { padding-inline: 5px }
+  .demo-actions { gap: 8px }
+}
 .workshop-link { border-block: 1px solid var(--rule); padding-block: 38px }
 .workshop-link p { margin-top: 5px }
 
@@ -291,7 +387,6 @@ footer { border-top: 1px solid var(--rule) }
   .lead-form label { grid-column: 1/-1 }
   .price-spread { grid-template-columns: .85fr 1.15fr }
   .quote { padding-right: 4vw }
-  .sample-bar span { font-size: 12px }
   .foot nav { order: 3; width: 100% }
   .foot { gap: 12px; padding-block: 30px }
 }
@@ -318,8 +413,6 @@ footer { border-top: 1px solid var(--rule) }
   .steps p { max-width: 42ch }
   .steps svg { width: 36px }
   h2 + p { margin-top: 18px }
-  .thread { min-height: 0 }
-  .thread p { font-size: 15px; max-width: 92% }
   .workshop-link .wrap { flex-direction: column; align-items: flex-start }
   .offer-band .two { gap: 22px }
   .price-page { padding-top: 50px }
@@ -353,8 +446,6 @@ footer { border-top: 1px solid var(--rule) }
   .workshop .intro .actions { gap: 12px }
   .workshop .intro .btn { padding-inline: 14px }
   .lead-form { padding: 24px 18px }
-  .sample-bar { font-size: 15px; gap: 8px }
-  .choices button { font-size: 14px; padding-inline: 14px }
   .math output { font-size: 20px }
   .money { font-size: 30px }
 }
@@ -366,7 +457,6 @@ footer { border-top: 1px solid var(--rule) }
   .workshop .intro .btn { padding-inline: 12px }
   .workshop .intro .actions { gap: 10px }
   .intro .actions { gap: 12px }
-  .choices button { padding-inline: 11px }
   .baseline { font-size: 12px }
   .direct, .foot { font-size: 14px }
 }
