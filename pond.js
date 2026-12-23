@@ -93,6 +93,12 @@
       const r = lane + 21 * sin(time * .57 + index + a * 2) + bend;
       x[u] = 490 + (345 + r) * cos(a);
       y[u] = 322 - (216 + r) * sin(a);
+      // Ease tight turns inward so the longest fins stay inside the pond.
+      const edge = Math.min(y[u], 2000/3 - y[u]);
+      if (length > 400 && edge < 130) {
+        const inset = 130 - edge - 36 * Math.tanh((130 - edge) / 36);
+        y[u] += y[u] < 130 ? inset : -inset;
+      }
       if (u) {
         const dx = x[u]-x[u-1], dy = y[u]-y[u-1];
         const normal = scale / (hypot(dx,dy) || 1);
