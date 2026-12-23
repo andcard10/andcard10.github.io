@@ -496,10 +496,6 @@ footer { border-top: 1px solid var(--rule) }
 .pond { position: relative; min-width: 0; margin: 0; width: 110%; justify-self: center }
 .pond img, .pond canvas { width: 100%; height: auto; aspect-ratio: 3 / 2 }
 .pond canvas:not([hidden]) { display: block; cursor: crosshair }
-.pond img {
-  mix-blend-mode: multiply; filter: brightness(1.065);
-  mask-image: radial-gradient(ellipse closest-side, black 86%, transparent 119%);
-}
 .pond button {
   position: absolute; bottom: 0; right: 4%; width: 44px; height: 44px;
   color: var(--text); border-radius: 50%;

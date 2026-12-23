@@ -1,7 +1,7 @@
-// The still print stays in place until the first frame is painted.
+// The poster is frame zero. Keep it for reduced motion and while the canvas loads.
 (() => {
   const pond = document.querySelector('.pond');
-  const print = pond.querySelector('img');
+  const poster = pond.querySelector('img');
   const canvas = pond.querySelector('canvas');
   const button = pond.querySelector('button');
   const ctx = canvas.getContext('2d');
@@ -37,6 +37,36 @@
     [1406, 293, 13, [[16,0,9,6], [30,2,9,7], [44,-3,7,4], [53,1,6,4]]]
   ];
 
+  // The ink contours are constant in fish coordinates. Bend them with the
+  // spine each frame without recalculating the brush texture.
+  const contours = shoal.map(([,,,patches]) => patches.map(([u,v,w,h,ink]) => {
+    const points = [];
+    for (let j = 0; j < 56; j++) {
+      const a = tau*j/56;
+      const r = 1 + .11*sin(7*a+u) + .09*cos(19*a+v);
+      points.push(u + w*r*cos(a), v + h*r*sin(a));
+    }
+    return {points, color: ink ? '#292722' : '#db3917'};
+  }));
+
+  // Reuse the spine and its normals for the thousands of points on each fish.
+  const x = new Float64Array(110), y = new Float64Array(110);
+  const nx = new Float64Array(110), ny = new Float64Array(110);
+
+  function px(u,v) {
+    const i = Math.floor(u);
+    return x[i] + (u-i)*(x[i+1]-x[i]) + v*nx[i];
+  }
+  function py(u,v) {
+    const i = Math.floor(u);
+    return y[i] + (u-i)*(y[i+1]-y[i]) + v*ny[i];
+  }
+  function move(u,v) { ctx.moveTo(px(u,v), py(u,v)); }
+  function begin(u,v) { ctx.beginPath(); move(u,v); }
+  function curve(a,b,c,d,e,f) {
+    ctx.bezierCurveTo(px(a,b),py(a,b),px(c,d),py(c,d),px(e,f),py(e,f));
+  }
+
   function stroke(color, width) {
     ctx.strokeStyle = color;
     ctx.lineWidth = width;
@@ -48,48 +78,49 @@
     ctx.fill();
   }
 
-  function swim([start, length, lane, patches], index, time) {
+  function swim([start, length, lane], index, time) {
     const beat = time * (3.4 + index * .24) + start;
     const distance = start + 40 * time + 15 * sin(.54 * time + index) + 2 * sin(beat);
     const scale = length / 100;
-    const spine = [];
     // A lateral wave travels from the shoulders into the forked tail.
     // The head stays almost rigid while the tail sweeps a much wider arc.
-    for (let u = -5; u <= 108; u++) {
+    for (let u = 0; u <= 108; u++) {
       const d = (distance - u * scale + perimeter) % perimeter;
       const k = Math.floor(d);
       const next = path[k+1] ?? tau;
       const a = path[k] + (next - path[k]) * (d-k) / Math.min(1, perimeter-k);
       const bend = sin(beat - u * .081) * (.8 + u * u * .00076) * scale;
       const r = lane + 21 * sin(time * .57 + index + a * 2) + bend;
-      spine[u] = [490 + (345 + r) * cos(a), 322 - (216 + r) * sin(a)];
+      x[u] = 490 + (345 + r) * cos(a);
+      y[u] = 322 - (216 + r) * sin(a);
+      if (u) {
+        const dx = x[u]-x[u-1], dy = y[u]-y[u-1];
+        const normal = scale / (hypot(dx,dy) || 1);
+        nx[u-1] = -dy*normal;
+        ny[u-1] = dx*normal;
+      }
     }
-    function point(u, v = 0) {
-      const i = Math.floor(u), f = u - i;
-      const [x,y] = spine[i];
-      const dx = spine[i+1][0] - x, dy = spine[i+1][1] - y;
-      const normal = v * scale / (hypot(dx, dy) || 1);
-      return [x + f*dx - normal*dy, y + f*dy + normal*dx];
-    }
-    function begin(u,v) { ctx.beginPath(); ctx.moveTo(...point(u,v)); }
-    function curve(a,b,c,d,e,f) { ctx.bezierCurveTo(...point(a,b), ...point(c,d), ...point(e,f)); }
 
-    // Translucent fin rays fan out from a common joint on each side.
+    // Group translucent rays by tone instead of painting each ray separately.
     for (const s of [-1, 1]) {
       const sweep = 18 + 2.5 * sin(beat - 2 + s * .55);
-      for (let i = 0; i <= 16; i++) {
-        const f = i / 16;
-        begin(18+5*f, 5*s);
-        curve(24, s*(13-f*5), 28+5*f, s*(sweep-f*9), 34+3*sin(f*PI), s*(sweep-f*10));
-        stroke('rgba(48,39,29,' + (.45-.31*f) + ')', scale*(i ? .64 : .28));
-      }
-      // The rays narrow to hairlines at the tips.
-      for (let i = 0; i <= 24; i++) {
-        const f = i / 24;
-        const tip = 101-21*f + sin(i*8)*1.5;
-        begin(59, s*(1.9-f*2));
-        curve(73, s*(1-f), 80-6*f, s*(13-f*12), tip, s*(10-f*10));
-        stroke('rgba(40,34,26,' + ((index ? .38 : .55)*(1-.68*f)) + ')', scale*(.55-.25*f));
+      for (let band = 0; band < 3; band++) {
+        ctx.beginPath();
+        for (let i = 0; i < 4; i++) {
+          const f = (band*4 + i)/11;
+          move(18+5*f, 5*s);
+          curve(24, s*(13-f*5), 28+5*f, s*(sweep-f*9), 34+3*sin(f*PI), s*(sweep-f*10));
+        }
+        stroke(['#30271d78','#30271d52','#30271d32'][band], scale*.79);
+        ctx.beginPath();
+        for (let i = 0; i < 6; i++) {
+          const f = (band*6 + i)/17;
+          const tip = 101-21*f + sin(f*192)*1.5;
+          move(59, s*(1.9-f*2));
+          curve(73, s*(1-f), 80-6*f, s*(13-f*12), tip, s*(10-f*10));
+        }
+        const ink = index ? ['#28221a72','#28221a47','#28221a28'] : ['#28221a99','#28221a6a','#28221a39'];
+        stroke(ink[band], scale*(.72-band*.12));
       }
     }
 
@@ -98,7 +129,7 @@
     curve(0,-5,10,-8,19,-8);
     curve(29,-8,34,-6.5,40,-5);
     curve(48,-3,56,-2,64,-1.7);
-    ctx.lineTo(...point(64,1.7));
+    ctx.lineTo(px(64,1.7),py(64,1.7));
     curve(56,2,48,3,40,5);
     curve(34,6.5,29,8,19,8);
     curve(10,8,0,5,0,0);
@@ -107,31 +138,34 @@
     ctx.clip();
 
     // Broken edges of the vermilion and charcoal washes.
-    for (const [u,v,w,h,ink] of patches) {
-      begin(u+w,v);
-      for (let j = 0; j <= 56; j++) {
-        const a = tau*j/56;
-        const r = 1 + .11*sin(7*a+u) + .09*cos(19*a+v);
-        ctx.lineTo(...point(u + w*r*cos(a), v + h*r*sin(a)));
+    for (const {points, color} of contours[index]) {
+      ctx.beginPath();
+      for (let j = 0; j < points.length; j += 2) {
+        const u = points[j], v = points[j+1];
+        ctx.lineTo(px(u,v),py(u,v));
       }
-      fill(ink ? '#292722' : '#db3917');
+      fill(color);
     }
+
+    // Scales outside the narrowing body would be clipped anyway.
+    ctx.beginPath();
     for (let i = 0; i < 16; i++) {
       const u = 17 + i*2.85;
-      for (let j = -4; j <= 4; j++) {
+      const rows = i < 6 ? 3 : i < 10 ? 2 : 1;
+      for (let j = -rows; j <= rows; j++) {
         const v = (j + (i % 2)*.5)*2.1;
-        begin(u,v-1.6);
+        move(u,v-1.6);
         curve(u+3,v-1.2,u+3,v+1.2,u,v+1.6);
-        fill('rgba(129,99,66,' + (.025 + Math.abs(v)*.035) + ')');
-        stroke(i%2 ? '#62584688' : '#967854aa', .16*scale);
       }
     }
+    fill('#8163421c');
+    stroke('#82684c88', .16*scale);
     for (const s of [-1,1]) {
       begin(12,7*s);
       curve(16,6*s,17,4*s,17,2*s);
       stroke('#52402cc0', scale*.32);
       ctx.beginPath();
-      ctx.arc(...point(8,5.75*s), scale*1.03, 0,tau);
+      ctx.arc(px(8,5.75*s), py(8,5.75*s), scale*1.03, 0,tau);
       fill('#191a18');
       stroke('#fff2d6',scale*.28);
     }
@@ -155,28 +189,14 @@
     }
   }
 
-  // Isolate the vermilion pigment once. The rest of the paper is transparent.
-  const sun = document.createElement('canvas');
-  function prepareSun() {
-    sun.width = 354;
-    sun.height = 300;
-    const brush = sun.getContext('2d');
-    brush.drawImage(print, -566, -303);
-    const pixels = brush.getImageData(0,0,354,300);
-    const rgba = pixels.data;
-    for (let i = 0; i < rgba.length; i += 4) {
-      rgba[i+3] = Math.max(0, (rgba[i] - rgba[i+1] - 12) * 2.2);
-    }
-    brush.putImageData(pixels,0,0);
-  }
-
+  // Sample just the sun in the 1500 x 1000 poster. No second image,
+  // full-resolution pixel readback, or flash of the old illustration.
   function paint(time) {
     ctx.clearRect(0,0,1000,668);
-    // Retain the sun and its brushwork from the original SAKU print.
-    ctx.drawImage(sun, 0,0,354,156, 372,196,236,104);
+    ctx.drawImage(poster, 558,321,354,129, 372,214,236,86);
     for (let i = 0; i < 144; i += 6) {
-      const sway = (2 + i*.035) * sin(2*time + i*.14);
-      ctx.drawImage(sun, 0,156+i,354,6, 372+sway,300+i*2/3,236,4.2);
+      const sway = (2 + i*.035) * (sin(2*time + i*.14) - sin(i*.14));
+      ctx.drawImage(poster, 558,450+i,354,6, 372+sway,300+i*2/3,236,4.1);
     }
     for (let i = 0; i < 4; i++) {
       const age = (time*.095+i*.25)%1;
@@ -189,43 +209,36 @@
     }
   }
 
-  let visible = false, paused = false, frame = 0, last = 0, time = 0;
+  let visible = false, paused = false, frame = 0, last = null, time = 0;
+  let next = 0;
   function tick(now) {
     frame = requestAnimationFrame(tick);
-    if (now - last < 1000/32) return;
-    if (last) time += Math.min(now - last, 80)/1000;
+    // Follow the display clock, rendering at most 60 frames per second.
+    if (now < next - 1) return;
+    if (last !== null) time += Math.min(now - last, 80)/1000;
     last = now;
+    next = (now - next > 1000/60 ? now : next) + 1000/60;
     paint(time);
   }
 
-  let ready = false;
   function sync() {
     cancelAnimationFrame(frame);
-    last = 0;
-    const still = reduced.matches || !print.complete || !print.naturalWidth;
-    if (still) {
+    last = null;
+    next = 0;
+    if (reduced.matches || !poster.complete || !poster.naturalWidth) {
       button.hidden = canvas.hidden = true;
-      print.hidden = false;
+      poster.hidden = false;
       return;
     }
     if (!visible || document.hidden) return;
-    if (!ready) {
-      try {
-        prepareSun();
-        ready = true;
-      } catch {
-        // Keep the print if the browser blocks canvas pixel access.
-        return;
-      }
-    }
-    const width = Math.min(1400, Math.round(pond.clientWidth * devicePixelRatio));
+    const width = Math.min(1400, Math.round(pond.clientWidth * Math.min(devicePixelRatio, 2)));
     if (canvas.width !== width) {
       canvas.width = width;
       canvas.height = Math.round(width * 2/3);
     }
     ctx.setTransform(width/1000,0,0,width/1000,0,0);
     paint(time);
-    print.hidden = true;
+    poster.hidden = true;
     canvas.hidden = button.hidden = false;
     if (!paused) frame = requestAnimationFrame(tick);
   }
@@ -246,8 +259,10 @@
     visible = entry.isIntersecting;
     sync();
   }).observe(pond);
-  print.addEventListener('load', sync);
+  poster.addEventListener('load', sync);
   document.addEventListener('visibilitychange', sync);
   reduced.addEventListener('change', sync);
-  window.addEventListener('resize', sync);
+  // Mobile address-bar changes resize the viewport but not the pond.
+  if (window.ResizeObserver) new ResizeObserver(sync).observe(pond);
+  else window.addEventListener('resize', sync);
 })();
