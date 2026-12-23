@@ -45,3 +45,31 @@
     recalculate();
   }
 })();
+
+// Keep ordinary fragment links and the full directory when JS is unavailable.
+(() => {
+  const catalog = document.querySelector('.catalog');
+  if (!catalog) return;
+  const groups = [...catalog.querySelectorAll('section')];
+  const links = [...catalog.querySelectorAll('nav a')];
+  const all = catalog.querySelector('a[href="#all"]');
+  if (!all) return;
+  all.hidden = false;
+
+  function selectGroup() {
+    const current = links.find(link => link.hash === location.hash) || links[0];
+    for (const link of links) {
+      if (link === current) link.setAttribute('aria-current', 'location');
+      else link.removeAttribute('aria-current');
+    }
+    for (const group of groups) {
+      group.hidden = current !== all && current.hash !== '#' + group.id;
+    }
+    // A hidden anchor cannot be scrolled to until its group has opened.
+    if (current.hash === location.hash && current !== all) {
+      document.getElementById(current.hash.slice(1)).scrollIntoView({block: "start"});
+    }
+  }
+  window.addEventListener('hashchange', selectGroup);
+  selectGroup();
+})();

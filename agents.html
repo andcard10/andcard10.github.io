@@ -14,14 +14,15 @@
   <meta name="twitter:card" content="summary_large_image">
   <link rel="icon" href="assets/saku.svg" type="image/svg+xml">
   <link rel="preload" href="assets/dm-sans.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="styles/saku.css?v=mic5">
+  <link rel="stylesheet" href="styles/saku.css?v=pond1">
   <noscript><style>
     .demo-options, .sample, .menu-toggle, .watch[href="index.html#industries"], .estimate { display: none }
     .nav-wrap { flex-wrap: wrap; padding-block: 12px }
     #menu { position: static; order: 3; display: flex; flex-wrap: wrap; gap: 10px 18px; box-shadow: none; padding: 0 }
     #menu a { font-size: 14px; padding: 6px 0; border: none }
   </style></noscript>
-  <script src="saku.js" defer></script>
+  <script src="saku.js?v=pond1" defer></script>
+  <script src="pond.js" defer></script>
   <script src="concierge.js?v=agents1" defer></script>
 </head>
 <body class="landing">
@@ -45,12 +46,21 @@
     <div>
       <p class="kicker">AI agents</p>
       <h1>What would you<br>like to delegate<span class="stop">?</span></h1>
-      <p class="lede">Explore 27 specialist agents. Choose a single task or connect several agents to run a workflow from start to finish.</p>
-      <a class="text-link" href="index.html#industries">Try Aiko by voice or chat ↗</a>
+      <p class="lede">Choose from 27 agents for tasks like booking calls, finding leads or planning campaigns.</p>
+      <a class="text-link" href="index.html#industries">Try Aiko ↗</a>
     </div>
-    <img src="assets/koi.webp" width="1536" height="1024" fetchpriority="high" alt="Five koi circling a vermilion reflection on still water">
+    <figure class="pond">
+      <img src="assets/koi.webp" width="1536" height="1024" fetchpriority="high" alt="Five koi circling a vermilion sun">
+      <canvas hidden width="1000" height="667" role="img" aria-label="Five koi swimming around a vermilion sun"></canvas>
+      <button hidden type="button" aria-label="Pause koi animation">
+        <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
+          <path d="M5 3v10M11 3v10" stroke="currentColor" stroke-width="2.4"/>
+          <path d="M4 2v12l10-6Z" fill="currentColor"/>
+        </svg>
+      </button>
+    </figure>
   </section>
-  <div class="wrap catalog">
+  <div class="wrap catalog" id="all">
     <nav aria-label="Service groups">
       <a href="#desk"><svg aria-hidden="true" width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="12" rx="1"/><path d="M3 9h18M9 20h6M12 16v4"/></svg>Sales Desk</a>
       <a href="#radar"><svg aria-hidden="true" width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M12 12L18 6M12 3v2M21 12h-2M12 21v-2M3 12h2"/></svg>Lead Intel</a>
@@ -59,6 +69,7 @@
       <a href="#grid"><svg aria-hidden="true" width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3L4 13h6l-1 8 9-11h-6l1-7z"/></svg>Distribution</a>
       <a href="#brand"><svg aria-hidden="true" width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="4" width="6" height="6" rx="1"/><rect x="4" y="14" width="6" height="6" rx="1"/><rect x="14" y="14" width="6" height="6" rx="1"/></svg>Brand OS</a>
       <a href="#exec"><svg aria-hidden="true" width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="4" width="6" height="6" rx="1"/><rect x="14" y="14" width="6" height="6" rx="1"/><path d="M10 7h5a2 2 0 012 2v5"/></svg>Exec Ops</a>
+      <a href="#all" hidden>All 27 agents</a>
     </nav>
     <div>
       <section id="desk" aria-labelledby="desk-title">

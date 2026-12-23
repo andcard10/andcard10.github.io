@@ -474,6 +474,11 @@ footer { border-top: 1px solid var(--rule) }
 }
 @media (prefers-reduced-motion: no-preference) {
   html { scroll-behavior: smooth }
+  .landing .hero .print { animation: glide 2.4s cubic-bezier(.16,.7,.25,1) both }
+  @keyframes glide {
+    from { transform: translateX(3%) scale(1.05); transform-origin: bottom right }
+    to { transform: none; transform-origin: bottom right }
+  }
 }
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; animation: none !important }
@@ -485,17 +490,29 @@ footer { border-top: 1px solid var(--rule) }
   #menu { gap: 16px }
   .nav-wrap { gap: 14px }
 }
-.agent-intro { display: grid; grid-template-columns: 55% 45%; align-items: end; padding-top: 5vw }
-.agent-intro > div { padding-bottom: 5vw }
+.agent-intro { display: grid; grid-template-columns: 52% 48%; align-items: center; padding-block: clamp(40px, 4vw, 72px) }
 .agent-intro h1 { font-size: clamp(38px, 5.65vw, 88px) }
-.agent-intro img {
-  width: 100%; height: auto; align-self: center;
+.agent-intro .lede { max-width: min(37ch, 94%) }
+.pond { position: relative; min-width: 0; margin: 0; width: 110%; justify-self: center }
+.pond img, .pond canvas { width: 100%; height: auto; aspect-ratio: 3 / 2 }
+.pond canvas:not([hidden]) { display: block; cursor: crosshair }
+.pond img {
   mix-blend-mode: multiply; filter: brightness(1.065);
   mask-image: radial-gradient(ellipse closest-side, black 86%, transparent 119%);
 }
+.pond button {
+  position: absolute; bottom: 0; right: 4%; width: 44px; height: 44px;
+  color: var(--text); border-radius: 50%;
+}
+.pond button svg { margin: auto }
+.pond button:is(:hover, :focus-visible) { color: var(--red); background: var(--tint) }
+.pond button.paused path:first-child, .pond button:not(.paused) path:last-child { display: none }
 .catalog { border-top: 1px solid var(--rule); padding-block: clamp(40px, 6vw, 90px); display: grid; grid-template-columns: 25% 1fr; gap: 6vw; align-items: start }
 .catalog nav { position: sticky; top: 36px; display: grid; gap: 0 }
 .catalog nav a { display: flex; align-items: center; gap: 14px; border-bottom: 1px solid var(--rule) }
+.catalog nav a[hidden] { display: none }
+.catalog nav a[aria-current] { font-weight: 720; border-color: var(--red) }
+.catalog nav a[href="#all"] { padding-left: 37px }
 .catalog svg { color: var(--red); flex: none }
 .catalog section { margin-bottom: clamp(44px, 5vw, 84px); scroll-margin-top: 36px }
 .catalog .kicker { margin-bottom: 14px }
@@ -509,9 +526,10 @@ footer { border-top: 1px solid var(--rule) }
   .catalog nav { position: static; grid-template-columns: repeat(3, 1fr); column-gap: 14px }
 }
 @media (max-width: 760px) {
-  .agent-intro { grid-template-columns: 1fr; padding-top: 40px }
+  .agent-intro { grid-template-columns: minmax(0, 1fr); padding-block: 36px 20px; gap: 12px }
   .agent-intro h1 { font-size: clamp(35px, 11vw, 56px) }
-  .agent-intro img { max-width: 340px; justify-self: end }
+  .pond { width: 111%; max-width: 460px }
+  .catalog nav a[href="#all"] { padding-left: 30px }
   .catalog nav { grid-template-columns: repeat(2, 1fr); font-size: 14px }
   .catalog nav a { gap: 7px }
   .catalog li { grid-template-columns: 24px 1fr; gap: 6px 12px }
