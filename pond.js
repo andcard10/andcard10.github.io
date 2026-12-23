@@ -80,7 +80,7 @@
 
   function swim([start, length, lane], index, time) {
     const beat = time * (3.4 + index * .24) + start;
-    const distance = start + 40 * time + 15 * sin(.54 * time + index) + 2 * sin(beat);
+    const distance = start + 60 * time + 15 * sin(.54 * time + index) + 2 * sin(beat);
     const scale = length / 100;
     // A lateral wave travels from the shoulders into the forked tail.
     // The head stays almost rigid while the tail sweeps a much wider arc.
@@ -192,6 +192,9 @@
   // Sample just the sun in the 1500 x 1000 poster. No second image,
   // full-resolution pixel readback, or flash of the old illustration.
   function paint(time) {
+    // Browser context restoration can reset the transform between frames.
+    // Fit the 1000 × 666⅔ drawing to the actual bitmap on every paint.
+    ctx.setTransform(canvas.width / 1000, 0, 0, canvas.height * 3 / 2000, 0, 0);
     ctx.clearRect(0,0,1000,668);
     ctx.drawImage(poster, 558,321,354,129, 372,214,236,86);
     for (let i = 0; i < 144; i += 6) {
@@ -236,7 +239,6 @@
       canvas.width = width;
       canvas.height = Math.round(width * 2/3);
     }
-    ctx.setTransform(width/1000,0,0,width/1000,0,0);
     paint(time);
     poster.hidden = true;
     canvas.hidden = button.hidden = false;
@@ -259,6 +261,7 @@
     visible = entry.isIntersecting;
     sync();
   }).observe(pond);
+  canvas.addEventListener('contextrestored', sync);
   poster.addEventListener('load', sync);
   document.addEventListener('visibilitychange', sync);
   reduced.addEventListener('change', sync);
